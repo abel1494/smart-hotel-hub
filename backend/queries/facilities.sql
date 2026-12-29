@@ -81,3 +81,17 @@ JOIN facilities f ON f.id = b.facility_id
 JOIN stays s ON s.id = b.stay_id
 JOIN rooms r ON r.id = s.room_id
 ORDER BY b.slot_start DESC;
+
+-- name: UpdateFacility :one
+UPDATE facilities
+SET name = $2,
+    description = $3,
+    capacity = $4,
+    price_per_slot = $5,
+    open_time = $6,
+    close_time = $7,
+    slot_duration_minutes = $8
+WHERE id = $1
+RETURNING id::text AS id, name, description, capacity, price_per_slot::float8 AS price_per_slot,
+          open_time::text AS open_time, close_time::text AS close_time, slot_duration_minutes,
+          is_active, created_at;

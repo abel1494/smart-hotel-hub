@@ -406,3 +406,50 @@ return 0
 func releaseRedisLock(ctx context.Context, rdb *redis.Client, key, token string) error {
 	return releaseLockScript.Run(ctx, rdb, []string{key}, token).Err()
 }
+
+func (h *FacilityHandler) Update(c *gin.Context) {
+	facilityUUID, err := pgconv.UUID(c.Param("id"))
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid facility id"})
+		return
+	}
+	var req createFacilityRequest
+	if err := c.ShouldBindJSON(&req); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid request", "message": err.Error()})
+		return
+	}
+	req.Name = strings.TrimSpace(req.Name)
+	if req.Name == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "name is required"})
+		return
+	}
+	openTime, err := pgconv.TimeOfDay(req.OpenTime)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "open_time must be HH:MM or HH:MM:SS"})
+		return
+	}
+	closeTime, err := pgconv.TimeOfDay(req.CloseTime)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "close_time must be HH:MM or HH:MM:SS"})
+		return
+	}
+	facility, err := h.queries.UpdateFacility(c.Request.Context(), dbgen.UpdateFacilityParams{
+		ID:                  facilityUUID,
+		Name:                req.Name,
+		Description:         strings.TrimSpace(req.Description),
+		Capacity:            int32(req.Capacity),
+		PricePerSlot:        pgconv.Numeric(req.PricePerSlot),
+		OpenTime:            openTime,
+		CloseTime:           closeTime,
+		SlotDurationMinutes: int32(req.SlotDurationMinutes),
+	})
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			c.JSON(http.StatusNotFound, gin.H{"error": "facility not found"})
+			return
+		}
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to update facility"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"facility": facility})
+}

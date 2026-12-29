@@ -2,8 +2,11 @@ package handler
 
 import (
 	"errors"
+	"fmt"
 	"net/http"
+	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5"
@@ -185,4 +188,20 @@ func boolStatus(available bool) string {
 		return "AVAILABLE"
 	}
 	return "UNAVAILABLE"
+}
+
+func (h *MenuHandler) UploadImage(c *gin.Context) {
+	file, err := c.FormFile("image")
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "image file is required", "message": err.Error()})
+		return
+	}
+	filename := fmt.Sprintf("%d_%s", time.Now().UnixNano(), file.Filename)
+	dst := filepath.Join("uploads", filename)
+	if err := c.SaveUploadedFile(file, dst); err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to save uploaded file"})
+		return
+	}
+	url := fmt.Sprintf("/uploads/%s", filename)
+	c.JSON(http.StatusOK, gin.H{"image_url": url})
 }

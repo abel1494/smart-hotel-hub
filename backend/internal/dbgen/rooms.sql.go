@@ -11,6 +11,50 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const createRoom = `-- name: CreateRoom :one
+INSERT INTO rooms (room_number, floor, room_type, rate_per_night, status)
+VALUES ($1, $2, $3, $4, 'VACANT')
+RETURNING id::text AS id, room_number, floor, room_type, status,
+          rate_per_night::float8 AS rate_per_night, created_at
+`
+
+type CreateRoomParams struct {
+	RoomNumber   string         `json:"room_number"`
+	Floor        int32          `json:"floor"`
+	RoomType     string         `json:"room_type"`
+	RatePerNight pgtype.Numeric `json:"rate_per_night"`
+}
+
+type CreateRoomRow struct {
+	ID           string             `json:"id"`
+	RoomNumber   string             `json:"room_number"`
+	Floor        int32              `json:"floor"`
+	RoomType     string             `json:"room_type"`
+	Status       string             `json:"status"`
+	RatePerNight float64            `json:"rate_per_night"`
+	CreatedAt    pgtype.Timestamptz `json:"created_at"`
+}
+
+func (q *Queries) CreateRoom(ctx context.Context, arg CreateRoomParams) (CreateRoomRow, error) {
+	row := q.db.QueryRow(ctx, createRoom,
+		arg.RoomNumber,
+		arg.Floor,
+		arg.RoomType,
+		arg.RatePerNight,
+	)
+	var i CreateRoomRow
+	err := row.Scan(
+		&i.ID,
+		&i.RoomNumber,
+		&i.Floor,
+		&i.RoomType,
+		&i.Status,
+		&i.RatePerNight,
+		&i.CreatedAt,
+	)
+	return i, err
+}
+
 const getRoomByID = `-- name: GetRoomByID :one
 SELECT id::text AS id, room_number, floor, room_type, status,
        rate_per_night::float8 AS rate_per_night, created_at
@@ -118,6 +162,56 @@ func (q *Queries) ListRooms(ctx context.Context) ([]ListRoomsRow, error) {
 		return nil, err
 	}
 	return items, nil
+}
+
+const updateRoom = `-- name: UpdateRoom :one
+UPDATE rooms
+SET room_number = $2,
+    floor = $3,
+    room_type = $4,
+    rate_per_night = $5
+WHERE id = $1
+RETURNING id::text AS id, room_number, floor, room_type, status,
+          rate_per_night::float8 AS rate_per_night, created_at
+`
+
+type UpdateRoomParams struct {
+	ID           pgtype.UUID    `json:"id"`
+	RoomNumber   string         `json:"room_number"`
+	Floor        int32          `json:"floor"`
+	RoomType     string         `json:"room_type"`
+	RatePerNight pgtype.Numeric `json:"rate_per_night"`
+}
+
+type UpdateRoomRow struct {
+	ID           string             `json:"id"`
+	RoomNumber   string             `json:"room_number"`
+	Floor        int32              `json:"floor"`
+	RoomType     string             `json:"room_type"`
+	Status       string             `json:"status"`
+	RatePerNight float64            `json:"rate_per_night"`
+	CreatedAt    pgtype.Timestamptz `json:"created_at"`
+}
+
+func (q *Queries) UpdateRoom(ctx context.Context, arg UpdateRoomParams) (UpdateRoomRow, error) {
+	row := q.db.QueryRow(ctx, updateRoom,
+		arg.ID,
+		arg.RoomNumber,
+		arg.Floor,
+		arg.RoomType,
+		arg.RatePerNight,
+	)
+	var i UpdateRoomRow
+	err := row.Scan(
+		&i.ID,
+		&i.RoomNumber,
+		&i.Floor,
+		&i.RoomType,
+		&i.Status,
+		&i.RatePerNight,
+		&i.CreatedAt,
+	)
+	return i, err
 }
 
 const updateRoomStatus = `-- name: UpdateRoomStatus :one

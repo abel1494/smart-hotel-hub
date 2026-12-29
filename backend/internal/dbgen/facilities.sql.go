@@ -472,6 +472,72 @@ func (q *Queries) MarkFacilityBookingUsed(ctx context.Context, id pgtype.UUID) (
 	return i, err
 }
 
+const updateFacility = `-- name: UpdateFacility :one
+UPDATE facilities
+SET name = $2,
+    description = $3,
+    capacity = $4,
+    price_per_slot = $5,
+    open_time = $6,
+    close_time = $7,
+    slot_duration_minutes = $8
+WHERE id = $1
+RETURNING id::text AS id, name, description, capacity, price_per_slot::float8 AS price_per_slot,
+          open_time::text AS open_time, close_time::text AS close_time, slot_duration_minutes,
+          is_active, created_at
+`
+
+type UpdateFacilityParams struct {
+	ID                  pgtype.UUID    `json:"id"`
+	Name                string         `json:"name"`
+	Description         string         `json:"description"`
+	Capacity            int32          `json:"capacity"`
+	PricePerSlot        pgtype.Numeric `json:"price_per_slot"`
+	OpenTime            pgtype.Time    `json:"open_time"`
+	CloseTime           pgtype.Time    `json:"close_time"`
+	SlotDurationMinutes int32          `json:"slot_duration_minutes"`
+}
+
+type UpdateFacilityRow struct {
+	ID                  string             `json:"id"`
+	Name                string             `json:"name"`
+	Description         string             `json:"description"`
+	Capacity            int32              `json:"capacity"`
+	PricePerSlot        float64            `json:"price_per_slot"`
+	OpenTime            string             `json:"open_time"`
+	CloseTime           string             `json:"close_time"`
+	SlotDurationMinutes int32              `json:"slot_duration_minutes"`
+	IsActive            bool               `json:"is_active"`
+	CreatedAt           pgtype.Timestamptz `json:"created_at"`
+}
+
+func (q *Queries) UpdateFacility(ctx context.Context, arg UpdateFacilityParams) (UpdateFacilityRow, error) {
+	row := q.db.QueryRow(ctx, updateFacility,
+		arg.ID,
+		arg.Name,
+		arg.Description,
+		arg.Capacity,
+		arg.PricePerSlot,
+		arg.OpenTime,
+		arg.CloseTime,
+		arg.SlotDurationMinutes,
+	)
+	var i UpdateFacilityRow
+	err := row.Scan(
+		&i.ID,
+		&i.Name,
+		&i.Description,
+		&i.Capacity,
+		&i.PricePerSlot,
+		&i.OpenTime,
+		&i.CloseTime,
+		&i.SlotDurationMinutes,
+		&i.IsActive,
+		&i.CreatedAt,
+	)
+	return i, err
+}
+
 const updateFacilityActive = `-- name: UpdateFacilityActive :one
 UPDATE facilities
 SET is_active = $2

@@ -64,6 +64,7 @@ func New(cfg *config.Config, db *pgxpool.Pool, rdb *redis.Client, rabbit *amqp.C
 	folioHandler := handler.NewFolioHandler(queries)
 
 	engine.GET("/health", s.health)
+	engine.Static("/uploads", "./uploads")
 	engine.GET("/ws", hub.ServeWS)
 
 	api := engine.Group("/api")
@@ -76,6 +77,8 @@ func New(cfg *config.Config, db *pgxpool.Pool, rdb *redis.Client, rabbit *amqp.C
 		api.GET("/guest/folio", auth.RequireGuestAuth(authManager, guestSessions), folioHandler.GuestFolio)
 
 		api.GET("/rooms", auth.RequireAuth(authManager), roomHandler.List)
+		api.POST("/rooms", auth.RequireAuth(authManager), auth.RequireRoles("admin"), roomHandler.Create)
+		api.PUT("/rooms/:id", auth.RequireAuth(authManager), auth.RequireRoles("admin"), roomHandler.Update)
 		api.PATCH("/rooms/:id/status", auth.RequireAuth(authManager),
 			auth.RequireRoles("admin", "front_office", "housekeeping"), roomHandler.UpdateStatus)
 
@@ -91,6 +94,7 @@ func New(cfg *config.Config, db *pgxpool.Pool, rdb *redis.Client, rabbit *amqp.C
 			auth.RequireRoles("admin", "front_office"), folioHandler.MarkPaid)
 
 		api.GET("/menu", auth.RequireStaffOrGuest(authManager, guestSessions), menuHandler.List)
+		api.POST("/menu/upload", auth.RequireAuth(authManager), auth.RequireRoles("admin"), menuHandler.UploadImage)
 		api.POST("/menu", auth.RequireAuth(authManager),
 			auth.RequireRoles("admin"), menuHandler.Create)
 		api.PUT("/menu/:id", auth.RequireAuth(authManager),
@@ -111,6 +115,8 @@ func New(cfg *config.Config, db *pgxpool.Pool, rdb *redis.Client, rabbit *amqp.C
 		api.GET("/facilities", auth.RequireStaffOrGuest(authManager, guestSessions), facilityHandler.List)
 		api.POST("/facilities", auth.RequireAuth(authManager),
 			auth.RequireRoles("admin"), facilityHandler.Create)
+		api.PUT("/facilities/:id", auth.RequireAuth(authManager),
+			auth.RequireRoles("admin"), facilityHandler.Update)
 		api.PATCH("/facilities/:id", auth.RequireAuth(authManager),
 			auth.RequireRoles("admin"), facilityHandler.UpdateActive)
 		api.GET("/facilities/bookings", auth.RequireAuth(authManager),
