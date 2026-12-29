@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin &amp; Staff Login — Caelum Urban Stay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oxford-blue': '#0D1E3B',
+        'space-cadet': '#203565',
+        'floral-white': '#F4F0E8',
+        'desert-sand': '#E5CCB3',
+        'antique-brass': '#C5A28C',
+        'primary': '#203565',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#0D1E3B',
+        'on-primary-dark': '#F4F0E8',
+        'surface': '#F4F0E8',
+        'on-surface': '#0D1E3B',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-container-lowest': '#0D1E3B',
+        'surface-container-low': '#FEFCF8',
+        'on-surface-container-low': '#0D1E3B',
+        'surface-container': '#E5CCB3',
+        'on-surface-container': '#0D1E3B',
+        'surface-variant': '#E6E2DA',
+        'on-surface-variant': '#31302B',
+        'accent': '#C5A28C',
+        'on-accent': '#2B1708',
+        'outline': '#C5A28C',
+        'outline-variant': '#E5CCB3',
+        'success': '#1F5E3B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F2E9',
+        'on-success-container': '#143D26',
+        'warning': '#8C5A1E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#F7EBDD',
+        'on-warning-container': '#422B1B',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[1024px] flex items-center justify-center p-gutter-lg bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <section aria-label="Staff Sign In" class="w-full max-w-md bg-surface-container-lowest border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+      <!-- Vertical Lockup Logo -->
+      <header class="flex flex-col items-center text-center gap-gutter-sm pb-gutter-lg border-b border-outline-variant">
+        <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Letter C in Oxford Blue -->
+          <path d="M46 18.5C42.2 13.8 36.6 11 30.5 11C19.2 11 10 20.2 10 32C10 43.8 19.2 53 30.5 53C36.6 53 42.2 50.2 46 45.5" stroke="#0D1E3B" stroke-width="4.5" stroke-linecap="round"></path>
+          <!-- Architectural Arch Symbol in Antique Brass -->
+          <path d="M25 56V26C25 22.134 28.134 19 32 19C35.866 19 39 22.134 39 26V56" stroke="#C5A28C" stroke-width="2.5" stroke-linecap="round"></path>
+          <path d="M32 6V58" stroke="#C5A28C" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M25 36C25 31 28 28 32 28C36 28 39 31 39 36" stroke="#C5A28C" stroke-width="2.5"></path>
+        </svg>
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="font-headline text-headline-lg tracking-widest text-on-surface" data-design-text-token="headline-lg">CAELUM</span>
+          <span class="font-label text-label-md tracking-widest text-on-surface-variant uppercase" data-design-text-token="label-md">Urban Stay</span>
+        </div>
+        <p class="font-body text-body-md italic text-on-surface-variant" data-design-text-token="body-md">Above the Bustle, Beyond Comfort</p>
+      </header>
+
+      <div class="flex flex-col gap-gutter-xs text-center">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Admin &amp; Staff Login</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Sign in to access hospitality operations</p>
+      </div>
+
+      <!-- Feedback Notice (Hidden by default) -->
+      <div id="login-notice" hidden role="status" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-success-container text-on-success-container border border-outline">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Credentials verified. Redirecting to Front Office…</span>
+      </div>
+
+      <!-- Login Form -->
+      <form id="staff-login-form" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="staff-email" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email</label>
+          <input id="staff-email" name="email" type="email" autocomplete="email" required placeholder="clara.lin@caelumstay.com" value="clara.lin@caelumstay.com" class="w-full rounded-sm border border-outline bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="staff-password" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</label>
+          <div class="relative flex items-center">
+            <input id="staff-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" value="••••••••••••" class="w-full rounded-sm border border-outline bg-surface-container-lowest pl-gutter-md pr-10 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+            <button id="toggle-password-btn" type="button" aria-label="Show password" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface-variant hover:text-on-surface cursor-pointer">
+              <span id="toggle-password-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="sign-in-btn" type="submit" data-component-id="button-primary-dark" data-component-type="button" data-component-variant="primary-dark" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-primary-dark text-on-primary-dark font-label text-label-lg hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer mt-2">
+          <span data-design-text-token="label-lg">Sign In</span>
+        </button>
+      </form>
+
+      <footer class="pt-gutter-sm border-t border-outline-variant text-center">
+        <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Authorized Caelum Urban Stay operations personnel only.</p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const form = document.getElementById('staff-login-form');
+      const passwordInput = document.getElementById('staff-password');
+      const toggleBtn = document.getElementById('toggle-password-btn');
+      const toggleIcon = document.getElementById('toggle-password-icon');
+      const notice = document.getElementById('login-notice');
+
+      toggleBtn.addEventListener('click', () => {
+        const isPassword = passwordInput.type === 'password';
+        passwordInput.type = isPassword ? 'text' : 'password';
+        toggleIcon.textContent = isPassword ? 'visibility_off' : 'visibility';
+        toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        notice.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

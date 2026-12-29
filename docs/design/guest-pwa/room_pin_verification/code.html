@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room PIN Verification — Caelum Urban Stay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'floral-white': '#F4F0E8',
+        'oxford-blue': '#0D1E3B',
+        'space-cadet': '#203565',
+        'desert-sand': '#E5CCB3',
+        'antique-brass': '#C5A28C',
+        'accent': '#C5A28C',
+        'on-accent': '#0D1E3B',
+        'success': '#2E5A44',
+        'on-success': '#FFFFFF',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#0D1E3B',
+        'light-on-primary': '#F4F0E8',
+        'light-secondary': '#203565',
+        'light-on-secondary': '#F4F0E8',
+        'light-surface': '#F4F0E8',
+        'light-on-surface': '#0D1E3B',
+        'light-surface-container-lowest': '#FEFCF8',
+        'light-on-surface-container-lowest': '#0D1E3B',
+        'light-surface-container': '#E5CCB3',
+        'light-on-surface-container': '#0D1E3B',
+        'light-surface-variant': '#E6E2DA',
+        'light-on-surface-variant': '#484741',
+        'light-outline': '#797770',
+        'light-outline-variant': '#E5CCB3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <main class="min-h-[884px] max-w-md mx-auto px-page-margin py-section flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand Lockup (Vertical Lockup) -->
+    <header class="pt-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+      <div class="flex flex-col items-center gap-gutter-sm" aria-label="Caelum Urban Stay">
+        <!-- Vertical Lockup Monogram: Oxford Blue C + Antique Brass Architectural Arch -->
+        <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Letter C -->
+          <path d="M54 22.5C49.6 18.4 43.8 16 37.5 16C23.4 16 12 26.7 12 40C12 53.3 23.4 64 37.5 64C43.8 64 49.6 61.6 54 57.5" stroke="#0D1E3B" stroke-width="4.2" stroke-linecap="round"></path>
+          <!-- Architectural Arch Symbol -->
+          <line x1="38" y1="6" x2="38" y2="74" stroke="#C5A28C" stroke-width="2" stroke-linecap="round"></line>
+          <path d="M27 56V36C27 28 32.5 22 38 18C43.5 22 49 28 49 36V56" stroke="#C5A28C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M32.5 56V41C32.5 36.5 35.2 33 38 30.5C40.8 33 43.5 36.5 43.5 41V56" stroke="#C5A28C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <span class="font-display text-headline-lg tracking-widest text-light-on-surface uppercase" data-design-text-token="headline-lg">CAELUM</span>
+          <span class="font-label text-label-sm tracking-widest text-light-on-surface uppercase" data-design-text-token="label-sm">URBAN STAY</span>
+        </div>
+        <p class="font-display italic text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Above the Bustle, Beyond Comfort</p>
+      </div>
+    </header>
+
+    <!-- PIN Verification Card -->
+    <section aria-labelledby="room-heading" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        
+        <h1 id="room-heading" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="display-lg-mobile">Room 402</h1>
+      </div>
+
+      <form id="pin-form" class="flex flex-col gap-gutter-lg" onsubmit="event.preventDefault();">
+        <div class="flex flex-col gap-gutter-sm">
+          <label for="pin-1" class="font-label text-label-lg text-light-on-surface text-center" data-design-text-token="label-lg">6 Digit Check In PIN</label>
+          <div class="grid grid-cols-6 gap-gutter-sm" role="group" aria-label="6-digit room PIN">
+            <input id="pin-1" type="text" inputmode="numeric" maxlength="1" value="4" aria-label="PIN digit 1" class="pin-box w-full h-12 rounded-md border border-light-outline-variant bg-light-surface text-center font-mono text-mono-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <input id="pin-2" type="text" inputmode="numeric" maxlength="1" value="8" aria-label="PIN digit 2" class="pin-box w-full h-12 rounded-md border border-light-outline-variant bg-light-surface text-center font-mono text-mono-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <input id="pin-3" type="text" inputmode="numeric" maxlength="1" value="2" aria-label="PIN digit 3" class="pin-box w-full h-12 rounded-md border border-light-outline-variant bg-light-surface text-center font-mono text-mono-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <input id="pin-4" type="text" inputmode="numeric" maxlength="1" value="9" aria-label="PIN digit 4" class="pin-box w-full h-12 rounded-md border border-light-outline-variant bg-light-surface text-center font-mono text-mono-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <input id="pin-5" type="text" inputmode="numeric" maxlength="1" value="1" aria-label="PIN digit 5" class="pin-box w-full h-12 rounded-md border border-light-outline-variant bg-light-surface text-center font-mono text-mono-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <input id="pin-6" type="text" inputmode="numeric" maxlength="1" value="0" aria-label="PIN digit 6" class="pin-box w-full h-12 rounded-md border border-light-outline-variant bg-light-surface text-center font-mono text-mono-lg text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant text-center text-pretty" data-design-text-token="body-md">
+            Enter the PIN sent to your email upon check-in
+          </p>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="../home-hub-dashboard/HomeHubDashboard.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:opacity-90">
+          <span data-design-text-token="label-lg">Enter Room Hub</span>
+        </a>
+      </form>
+    </section>
+
+    <!-- Subtle Concierge Footer -->
+    <footer class="pb-gutter-sm text-center">
+      <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+        Concierge Assistance • Dial 0 from your room phone
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    const boxes = Array.from(document.querySelectorAll('.pin-box'));
+    boxes.forEach((box, idx) => {
+      box.addEventListener('input', (e) => {
+        const val = e.target.value.replace(/\D/g, '');
+        e.target.value = val.slice(-1);
+        if (val && idx < boxes.length - 1) {
+          boxes[idx + 1].focus();
+        }
+      });
+      box.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !box.value && idx > 0) {
+          boxes[idx - 1].focus();
+        }
+      });
+    });
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

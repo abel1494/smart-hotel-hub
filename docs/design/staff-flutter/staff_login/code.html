@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Login — Caelum Urban Stay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oxford-blue': '#0D1E3B',
+        'space-cadet': '#203565',
+        'floral-white': '#F4F0E8',
+        'desert-sand': '#E5CCB3',
+        'antique-brass': '#C5A28C',
+        'primary': '#0D1E3B',
+        'on-primary': '#F4F0E8',
+        'secondary': '#203565',
+        'on-secondary': '#F4F0E8',
+        'surface': '#F4F0E8',
+        'on-surface': '#0D1E3B',
+        'on-surface-variant': '#374766',
+        'surface-container-low': '#FEFCF8',
+        'surface-container': '#E5CCB3',
+        'on-surface-container': '#0D1E3B',
+        'surface-container-high': '#EAD5BF',
+        'accent': '#C5A28C',
+        'on-accent': '#0D1E3B',
+        'outline': '#4F5E7F',
+        'outline-variant': '#C9C6BF',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+        'success-container': '#D7F0D9',
+        'on-success-container': '#0B3B10',
+        'warning': '#755846',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE4',
+        'on-warning-container': '#2B1708',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,wght@0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <main class="min-h-[884px] flex flex-col justify-between px-gutter-lg py-gutter-xl max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Brand Section: Vertical Lockup -->
+    <header class="flex flex-col items-center text-center pt-gutter-lg gap-gutter-md">
+      <!-- Vertical Lockup (Primary) -->
+      <div class="flex flex-col items-center gap-gutter-sm" aria-label="Caelum Urban Stay">
+        <!-- Monogram: Oxford Blue C + Antique Brass Architectural Arch -->
+        <svg width="72" height="80" viewBox="0 0 72 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Serif Letter C -->
+          <path d="M51.5 22.4C47.8 18.6 42.6 16.5 36.6 16.5C23.8 16.5 14.5 26.2 14.5 40C14.5 53.8 23.8 63.5 36.6 63.5C42.9 63.5 48.2 61.1 51.8 57.1L54.4 59.8C49.9 64.6 43.7 67.5 36.2 67.5C20.9 67.5 9.5 55.9 9.5 40C9.5 24.1 20.9 12.5 36.2 12.5C43.5 12.5 49.6 15.2 54.1 19.7L51.5 22.4Z" fill="#0D1E3B"></path>
+          <!-- Architectural Arch Symbol -->
+          <path d="M27.5 10V69M44.5 10V69M36 4V76" stroke="#C5A28C" stroke-width="2.2" stroke-linecap="round"></path>
+          <path d="M27.5 46C27.5 37.5 32.2 31 36 27C39.8 31 44.5 37.5 44.5 46" stroke="#C5A28C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M27.5 53C27.5 45.5 31.8 40 36 36.5C40.2 40 44.5 45.5 44.5 53" fill="#C5A28C" fill-opacity="0.35"></path>
+        </svg>
+
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <h1 class="font-display text-display-lg-mobile tracking-widest text-on-surface uppercase" data-design-text-token="display-lg-mobile">
+            CAELUM
+          </h1>
+          <p class="font-label text-label-sm tracking-widest text-on-surface-variant uppercase" data-design-text-token="label-sm">
+            URBAN STAY
+          </p>
+          <p class="font-display italic text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Above the Bustle, Beyond Comfort
+          </p>
+        </div>
+      </div>
+
+      <!-- Subtle Role Indicator -->
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant" role="status">
+        <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+        
+      </div>
+    </header>
+
+    <!-- Minimalist Sign-In Form -->
+    <section aria-label="Staff authentication" class="w-full flex flex-col gap-gutter-lg py-gutter-lg">
+      <form class="flex flex-col gap-gutter-md" onsubmit="event.preventDefault();">
+        <!-- Staff Email -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Staff Email</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-gutter-md text-outline pointer-events-none" aria-hidden="true">mail</span>
+            <input type="email" value="elena.vance@caelumstay.com" placeholder="name@caelumstay.com" inputmode="email" autocomplete="email" class="w-full min-h-12 pl-12 pr-gutter-md rounded-md bg-surface-container-low border border-outline text-on-surface font-body text-body-lg placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-accent focus:outline-none">
+          </div>
+        </label>
+
+        <!-- Password -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="w-full flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-gutter-md text-outline pointer-events-none" aria-hidden="true">lock</span>
+            <input id="staff-password" type="password" value="••••••••••••" placeholder="Enter shift password" autocomplete="current-password" class="w-full min-h-12 pl-12 pr-12 rounded-md bg-surface-container-low border border-outline text-on-surface font-body text-body-lg placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-accent focus:outline-none">
+            <button type="button" aria-label="Show password" onclick="togglePassword()" class="absolute right-gutter-xs w-10 h-10 inline-flex items-center justify-center rounded-md text-outline hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <span id="pw-eye" class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <!-- Solid Oxford Blue Sign In Button -->
+        <div class="pt-gutter-sm">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-12 px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-secondary active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors duration-state-change ease-state-change flex items-center justify-center gap-gutter-sm">
+            <span data-design-text-token="label-lg">Sign In</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Subtle Footer -->
+    <footer class="text-center pb-gutter-sm">
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        Need shift access? Contact Front Desk Duty Manager.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    function togglePassword() {
+      var input = document.getElementById('staff-password');
+      var icon = document.getElementById('pw-eye');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+  </script>
+
+
+</body></html>

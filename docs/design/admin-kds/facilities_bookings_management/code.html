@@ -1,0 +1,492 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facilities &amp; Bookings Management — Caelum Urban Stay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oxford-blue': '#0D1E3B',
+        'space-cadet': '#203565',
+        'floral-white': '#F4F0E8',
+        'desert-sand': '#E5CCB3',
+        'antique-brass': '#C5A28C',
+        'primary': '#203565',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#0D1E3B',
+        'on-primary-dark': '#F4F0E8',
+        'surface': '#F4F0E8',
+        'on-surface': '#0D1E3B',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-container-lowest': '#0D1E3B',
+        'surface-container-low': '#FEFCF8',
+        'on-surface-container-low': '#0D1E3B',
+        'surface-container': '#E5CCB3',
+        'on-surface-container': '#0D1E3B',
+        'surface-variant': '#E6E2DA',
+        'on-surface-variant': '#31302B',
+        'accent': '#C5A28C',
+        'on-accent': '#2B1708',
+        'outline': '#C5A28C',
+        'outline-variant': '#E5CCB3',
+        'success': '#1F5E3B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F2E9',
+        'on-success-container': '#143D26',
+        'warning': '#8C5A1E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#F7EBDD',
+        'on-warning-container': '#422B1B',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Oxford Blue Sidebar (Shared App Shell) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-primary-dark text-on-primary-dark lg:min-h-[1024px] flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-outline" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <!-- Compact Lockup: Monogram + CAELUM -->
+        <div class="flex items-center gap-gutter-md pb-gutter-md border-b border-outline">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <!-- Letter C in Floral White -->
+            <path d="M46 18.5C42.2 13.8 36.6 11 30.5 11C19.2 11 10 20.2 10 32C10 43.8 19.2 53 30.5 53C36.6 53 42.2 50.2 46 45.5" stroke="#F4F0E8" stroke-width="4.5" stroke-linecap="round"></path>
+            <!-- Architectural Arch Symbol in Antique Brass -->
+            <path d="M25 56V26C25 22.134 28.134 19 32 19C35.866 19 39 22.134 39 26V56" stroke="#C5A28C" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M32 6V58" stroke="#C5A28C" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M25 36C25 31 28 28 32 28C36 28 39 31 39 36" stroke="#C5A28C" stroke-width="2.5"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg tracking-widest text-on-primary-dark" data-design-text-token="title-lg">CAELUM</span>
+            <span class="font-label text-label-sm tracking-wider text-accent uppercase" data-design-text-token="label-sm">Urban Stay</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Operations Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../front-office-admin/FrontOfficeAdminDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../front-office-admin/FrontOfficeAdminDashboard.html#rooms" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">king_bed</span>
+            <span data-design-text-token="label-lg">Rooms &amp; Stays</span>
+          </a>
+          <a href="../kitchen-display-system/KitchenDisplaySystem.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
+              <span data-design-text-token="label-lg">Orders</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-sm rounded-full bg-accent text-on-accent font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">5</span>
+            </span>
+          </a>
+          <a href="#facilities" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary border border-outline font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">spa</span>
+            <span data-design-text-token="label-lg">Facilities</span>
+          </a>
+          <a href="#folio" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Folio</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Staff Identity Footer -->
+      <div class="p-gutter-lg border-t border-outline hidden lg:flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-full bg-primary border border-outline flex items-center justify-center text-on-primary font-label text-label-md">CL</div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-primary-dark" data-design-text-token="label-md">Clara Lin</span>
+          <span class="font-body text-body-md text-accent" data-design-text-token="body-md">Front Desk Lead</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-page-margin flex flex-col gap-section">
+      <!-- Page Header -->
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Facilities &amp; Bookings Management</h1>
+        </div>
+        <button id="add-facility-btn" data-component-id="button-primary-dark" data-component-type="button" data-component-variant="primary-dark" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-primary-dark text-on-primary-dark font-label text-label-lg hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer self-start sm:self-auto">
+          <span data-design-text-token="label-lg">+ Add Facility</span>
+        </button>
+      </header>
+
+      <!-- Live Feedback Toast (Hidden by default) -->
+      <div id="facility-banner" hidden role="status" class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md rounded bg-success-container text-on-success-container border border-outline">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+          <span id="facility-banner-text" class="font-label text-label-lg" data-design-text-token="label-lg">Booking updated.</span>
+        </div>
+        <button id="dismiss-facility-banner" type="button" aria-label="Dismiss notice" class="inline-flex items-center justify-center w-8 h-8 rounded-sm hover:bg-surface-container cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Top Cards: Facility Status (Meeting Pod A, Co-Working Desk, Gym) -->
+      <section aria-label="Facility Status Controls" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Card 1: Meeting Pod A -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Meeting Pod A</h2>
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">meeting_room</span>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">4 / 6</p>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">seats occupied</span>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="facility-status-label font-label text-label-md text-on-surface" data-design-text-token="label-md">Open</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Meeting Pod A status" class="facility-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-outline bg-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-container-lowest border border-outline transition-transform duration-state-change"></span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 2: Co-Working Desk -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Co-Working Desk</h2>
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">desk</span>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">18 / 24</p>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">desks occupied</span>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="facility-status-label font-label text-label-md text-on-surface" data-design-text-token="label-md">Open</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Co-Working Desk status" class="facility-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-outline bg-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-container-lowest border border-outline transition-transform duration-state-change"></span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3: Gym -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Gym</h2>
+            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">fitness_center</span>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">6 / 12</p>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">guests active</span>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <span class="facility-status-label font-label text-label-md text-on-surface" data-design-text-token="label-md">Open</span>
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle Gym status" class="facility-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-outline bg-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-container-lowest border border-outline transition-transform duration-state-change"></span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Schedule & Slot Table -->
+      <section aria-labelledby="schedule-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 id="schedule-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Today&#39;s Facility Schedule</h2>
+          <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">6 bookings shown</span>
+        </div>
+
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full bg-surface-container-lowest border border-outline rounded overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container border-b border-outline">
+              <tr>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container">
+                  <span data-design-text-token="label-md">Time Slot</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container">
+                  <span data-design-text-token="label-md">Facility Name</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container">
+                  <span data-design-text-token="label-md">Booked By</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container">
+                  <span data-design-text-token="label-md">QR Pass Status</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container text-right">
+                  <span data-design-text-token="label-md">Action</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="schedule-tbody" class="divide-y divide-outline-variant">
+              <tr data-slot="09:00 – 10:00" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">
+                  <span data-design-text-token="mono-md">09:00 – 10:00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-on-surface">
+                  <span data-design-text-token="label-lg">Meeting Pod A</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                  <span data-design-text-token="body-md">Room 401 · Sora Takahashi</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md qr-status-cell">
+                  <span data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Used</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right action-cell">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-slot-action="override" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">Override</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-slot="10:30 – 12:00" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">
+                  <span data-design-text-token="mono-md">10:30 – 12:00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-on-surface">
+                  <span data-design-text-token="label-lg">Co-Working Desk</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                  <span data-design-text-token="body-md">Room 301 · Elena Rostova</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md qr-status-cell">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Valid</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right action-cell">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-slot-action="cancel" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">Cancel</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-slot="11:00 – 12:00" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">
+                  <span data-design-text-token="mono-md">11:00 – 12:00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-on-surface">
+                  <span data-design-text-token="label-lg">Gym</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                  <span data-design-text-token="body-md">Room 502 · Claire Beaumont</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md qr-status-cell">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Valid</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right action-cell">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-slot-action="cancel" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">Cancel</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-slot="13:00 – 14:30" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">
+                  <span data-design-text-token="mono-md">13:00 – 14:30</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-on-surface">
+                  <span data-design-text-token="label-lg">Meeting Pod A</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                  <span data-design-text-token="body-md">Room 302 · Marcus Vance</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md qr-status-cell">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Expired</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right action-cell">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-slot-action="override" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">Override</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-slot="15:00 – 16:00" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">
+                  <span data-design-text-token="mono-md">15:00 – 16:00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-on-surface">
+                  <span data-design-text-token="label-lg">Gym</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                  <span data-design-text-token="body-md">Room 501 · Nadia Al-Mansoor</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md qr-status-cell">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Valid</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right action-cell">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-slot-action="cancel" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">Cancel</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-slot="16:30 – 17:30" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">
+                  <span data-design-text-token="mono-md">16:30 – 17:30</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-label text-label-lg text-on-surface">
+                  <span data-design-text-token="label-lg">Co-Working Desk</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                  <span data-design-text-token="body-md">Room 402 · Julian Mercer</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md qr-status-cell">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Valid</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right action-cell">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-slot-action="cancel" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">Cancel</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const banner = document.getElementById('facility-banner');
+      const bannerText = document.getElementById('facility-banner-text');
+
+      document.getElementById('dismiss-facility-banner').addEventListener('click', function () {
+        banner.hidden = true;
+      });
+
+      document.querySelectorAll('.facility-toggle').forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          const isOpen = toggle.getAttribute('aria-checked') === 'true';
+          const next = !isOpen;
+          toggle.setAttribute('aria-checked', next ? 'true' : 'false');
+          const knob = toggle.querySelector('.toggle-knob');
+          const label = toggle.parentElement.querySelector('.facility-status-label');
+          if (next) {
+            toggle.classList.remove('bg-surface-variant');
+            toggle.classList.add('bg-accent');
+            knob.classList.remove('translate-x-0');
+            knob.classList.add('translate-x-5');
+            label.textContent = 'Open';
+            label.classList.remove('text-on-surface-variant');
+            label.classList.add('text-on-surface');
+          } else {
+            toggle.classList.remove('bg-accent');
+            toggle.classList.add('bg-surface-variant');
+            knob.classList.remove('translate-x-5');
+            knob.classList.add('translate-x-0');
+            label.textContent = 'Maintenance';
+            label.classList.remove('text-on-surface');
+            label.classList.add('text-on-surface-variant');
+          }
+        });
+      });
+
+      document.getElementById('schedule-tbody').addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-slot-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-slot-action');
+        const row = btn.closest('tr');
+        const slot = row.getAttribute('data-slot');
+        const statusCell = row.querySelector('.qr-status-cell');
+
+        if (action === 'cancel') {
+          statusCell.innerHTML = '<span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm"><span data-design-text-token="label-sm">Expired</span></span>';
+          btn.setAttribute('data-slot-action', 'override');
+          btn.querySelector('span').textContent = 'Override';
+          bannerText.textContent = 'Booking for ' + slot + ' cancelled and QR pass expired.';
+          banner.hidden = false;
+        } else if (action === 'override') {
+          statusCell.innerHTML = '<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm"><span data-design-text-token="label-sm">Valid</span></span>';
+          btn.setAttribute('data-slot-action', 'cancel');
+          btn.querySelector('span').textContent = 'Cancel';
+          bannerText.textContent = 'QR pass for ' + slot + ' overridden to Valid.';
+          banner.hidden = false;
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

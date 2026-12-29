@@ -1,0 +1,544 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guest Folio &amp; Billing — Caelum Urban Stay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oxford-blue': '#0D1E3B',
+        'space-cadet': '#203565',
+        'floral-white': '#F4F0E8',
+        'desert-sand': '#E5CCB3',
+        'antique-brass': '#C5A28C',
+        'primary': '#203565',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#0D1E3B',
+        'on-primary-dark': '#F4F0E8',
+        'surface': '#F4F0E8',
+        'on-surface': '#0D1E3B',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-container-lowest': '#0D1E3B',
+        'surface-container-low': '#FEFCF8',
+        'on-surface-container-low': '#0D1E3B',
+        'surface-container': '#E5CCB3',
+        'on-surface-container': '#0D1E3B',
+        'surface-variant': '#E6E2DA',
+        'on-surface-variant': '#31302B',
+        'accent': '#C5A28C',
+        'on-accent': '#2B1708',
+        'outline': '#C5A28C',
+        'outline-variant': '#E5CCB3',
+        'success': '#1F5E3B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F2E9',
+        'on-success-container': '#143D26',
+        'warning': '#8C5A1E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#F7EBDD',
+        'on-warning-container': '#422B1B',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Oxford Blue Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 bg-primary-dark text-on-primary-dark lg:min-h-[1024px] flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-outline" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <!-- Compact Lockup: Monogram + CAELUM -->
+        <div class="flex items-center gap-gutter-md pb-gutter-md border-b border-outline">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <path d="M46 18.5C42.2 13.8 36.6 11 30.5 11C19.2 11 10 20.2 10 32C10 43.8 19.2 53 30.5 53C36.6 53 42.2 50.2 46 45.5" stroke="#F4F0E8" stroke-width="4.5" stroke-linecap="round"></path>
+            <path d="M25 56V26C25 22.134 28.134 19 32 19C35.866 19 39 22.134 39 26V56" stroke="#C5A28C" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M32 6V58" stroke="#C5A28C" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M25 36C25 31 28 28 32 28C36 28 39 31 39 36" stroke="#C5A28C" stroke-width="2.5"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg tracking-widest text-on-primary-dark" data-design-text-token="title-lg">CAELUM</span>
+            <span class="font-label text-label-sm tracking-wider text-accent uppercase" data-design-text-token="label-sm">Urban Stay</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation (Exact 5 items) -->
+        <nav aria-label="Operations Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../front-office-admin/FrontOfficeAdminDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../rooms-stays-management/RoomsStaysManagement.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">king_bed</span>
+            <span data-design-text-token="label-lg">Rooms &amp; Stays</span>
+          </a>
+          <a href="../kitchen-display-system/KitchenDisplaySystem.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
+              <span data-design-text-token="label-lg">Orders</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-sm rounded-full bg-accent text-on-accent font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">5</span>
+            </span>
+          </a>
+          <a href="../facilities-bookings-management/FacilitiesBookingsManagement.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">spa</span>
+            <span data-design-text-token="label-lg">Facilities</span>
+          </a>
+          <a href="GuestFolioBilling.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary border border-outline font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Folio</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Staff Identity Footer -->
+      <div class="p-gutter-lg border-t border-outline hidden lg:flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-full bg-primary border border-outline flex items-center justify-center text-on-primary font-label text-label-md">CL</div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-primary-dark" data-design-text-token="label-md">Clara Lin</span>
+          <span class="font-body text-body-md text-accent" data-design-text-token="body-md">Front Desk Lead</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-page-margin flex flex-col gap-section">
+      <!-- Page Header -->
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Guest Folio &amp; Billing</h1>
+      </header>
+
+      <!-- Live Feedback Toast (Hidden by default) -->
+      <div id="folio-banner" hidden role="status" class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md rounded bg-success-container text-on-success-container border border-outline">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+          <span id="folio-banner-text" class="font-label text-label-lg" data-design-text-token="label-lg">Folio settled.</span>
+        </div>
+        <button id="dismiss-folio-banner" type="button" aria-label="Dismiss notice" class="inline-flex items-center justify-center w-8 h-8 rounded-sm hover:bg-surface-container cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Active Stays & Folios List -->
+      <section aria-label="Active Guest Folios" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Active Stays</h2>
+          <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">4 open folios</span>
+        </div>
+
+        <div id="folios-list" class="flex flex-col gap-gutter-md">
+          <!-- Folio 1: Room 301 (Expanded by default) -->
+          <article data-folio-room="301" data-folio-status="Open" class="rounded border border-outline bg-surface-container-lowest overflow-hidden">
+            <div class="p-gutter-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-container font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">301</span>
+                  <div class="flex flex-col">
+                    <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Elena Rostova</h3>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Skyline King · Dec 27 – Dec 30</span>
+                  </div>
+                </div>
+                <span data-folio-badge data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Balance Due</span>
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <div class="flex flex-col lg:items-end mr-2">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Total Balance Due</span>
+                  <span data-folio-total class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$192.00</span>
+                </div>
+                <button type="button" data-toggle-folio="301" aria-expanded="true" aria-controls="folio-details-301" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Hide Details</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_less</span>
+                </button>
+                <button type="button" data-settle-folio="301" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Mark Paid / Proceed to Check-Out</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Expandable Itemized Charges -->
+            <div id="folio-details-301" class="border-t border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+                <!-- Room Service Orders -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <h4 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Room Service Orders</h4>
+                  <div class="rounded border border-outline-variant bg-surface-container-lowest divide-y divide-outline-variant">
+                    <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Truffle Egg Brioche &amp; Double Espresso</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Dec 28 · 08:40</span>
+                      </div>
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$34.00</span>
+                    </div>
+                    <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Artisanal Cheese Plate &amp; Sparkling Tea</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Dec 28 · 19:15</span>
+                      </div>
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$48.00</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Facility Fees & Accommodation -->
+                <div class="flex flex-col gap-gutter-sm">
+                  <h4 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Facility Fees &amp; Stay</h4>
+                  <div class="rounded border border-outline-variant bg-surface-container-lowest divide-y divide-outline-variant">
+                    <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Meeting Pod A (2 Hours)</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Dec 28 · 14:00</span>
+                      </div>
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$110.00</span>
+                    </div>
+                    <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                      <div class="flex flex-col">
+                        <div class="flex items-center gap-gutter-sm">
+                          <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Skyline King (3 Nights) &amp; Taxes</span>
+                          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                            <span data-design-text-token="label-sm">Prepaid</span>
+                          </span>
+                        </div>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Dec 27 – Dec 30</span>
+                      </div>
+                      <div class="flex items-center gap-gutter-sm">
+                        <span class="font-mono text-mono-sm text-on-surface-variant line-through tabular-nums" data-design-text-token="mono-sm">$1,048.00</span>
+                        <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$0.00 due</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Folio 2: Room 401 (Collapsed by default) -->
+          <article data-folio-room="401" data-folio-status="Open" class="rounded border border-outline bg-surface-container-lowest overflow-hidden">
+            <div class="p-gutter-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-container font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">401</span>
+                  <div class="flex flex-col">
+                    <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Sora Takahashi</h3>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Corner Suite · Dec 25 – Dec 29</span>
+                  </div>
+                </div>
+                <span data-folio-badge data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Balance Due</span>
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <div class="flex flex-col lg:items-end mr-2">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Total Balance Due</span>
+                  <span data-folio-total class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$2,180.00</span>
+                </div>
+                <button type="button" data-toggle-folio="401" aria-expanded="false" aria-controls="folio-details-401" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">View Details</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+                </button>
+                <button type="button" data-settle-folio="401" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Mark Paid / Proceed to Check-Out</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="folio-details-401" hidden class="border-t border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h4 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Room Service Orders</h4>
+                  <div class="rounded border border-outline-variant bg-surface-container-lowest divide-y divide-outline-variant">
+                    <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Wagyu Sando &amp; Yuzu Soda</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Dec 27 · 20:10</span>
+                      </div>
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$52.00</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <h4 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Facility Fees &amp; Stay</h4>
+                  <div class="rounded border border-outline-variant bg-surface-container-lowest divide-y divide-outline-variant">
+                    <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Co-Working Desk Day Pass (2 Days)</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Dec 26 – Dec 27</span>
+                      </div>
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$90.00</span>
+                    </div>
+                    <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Corner Suite (4 Nights) &amp; Taxes</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Dec 25 – Dec 29</span>
+                      </div>
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$2,038.00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Folio 3: Room 501 (Collapsed by default) -->
+          <article data-folio-room="501" data-folio-status="Open" class="rounded border border-outline bg-surface-container-lowest overflow-hidden">
+            <div class="p-gutter-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-container font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">501</span>
+                  <div class="flex flex-col">
+                    <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Nadia Al-Mansoor</h3>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Corner Suite · Dec 26 – Dec 31</span>
+                  </div>
+                </div>
+                <span data-folio-badge data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Balance Due</span>
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <div class="flex flex-col lg:items-end mr-2">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Total Balance Due</span>
+                  <span data-folio-total class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$3,410.00</span>
+                </div>
+                <button type="button" data-toggle-folio="501" aria-expanded="false" aria-controls="folio-details-501" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">View Details</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+                </button>
+                <button type="button" data-settle-folio="501" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Mark Paid / Proceed to Check-Out</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="folio-details-501" hidden class="border-t border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h4 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Room Service Orders</h4>
+                  <div class="rounded border border-outline-variant bg-surface-container-lowest divide-y divide-outline-variant">
+                    <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Mezze Platter &amp; Mint Tea Service</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Dec 28 · 18:30</span>
+                      </div>
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$64.00</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <h4 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Facility Fees &amp; Stay</h4>
+                  <div class="rounded border border-outline-variant bg-surface-container-lowest divide-y divide-outline-variant">
+                    <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Private Gym Trainer Session</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Dec 28 · 07:00</span>
+                      </div>
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$95.00</span>
+                    </div>
+                    <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Corner Suite (5 Nights) &amp; Taxes</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Dec 26 – Dec 31</span>
+                      </div>
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$3,251.00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Folio 4: Room 402 (Collapsed by default) -->
+          <article data-folio-room="402" data-folio-status="Open" class="rounded border border-outline bg-surface-container-lowest overflow-hidden">
+            <div class="p-gutter-lg flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-lg">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="px-gutter-sm py-gutter-xs rounded-sm bg-surface-container text-on-surface-container font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">402</span>
+                  <div class="flex flex-col">
+                    <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Marcus Vance</h3>
+                    <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Urban Studio · Dec 27 – Dec 29</span>
+                  </div>
+                </div>
+                <span data-folio-badge data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Balance Due</span>
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <div class="flex flex-col lg:items-end mr-2">
+                  <span class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-sm">Total Balance Due</span>
+                  <span data-folio-total class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$865.50</span>
+                </div>
+                <button type="button" data-toggle-folio="402" aria-expanded="false" aria-controls="folio-details-402" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">View Details</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+                </button>
+                <button type="button" data-settle-folio="402" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark transition-colors duration-state-change cursor-pointer">
+                  <span data-design-text-token="label-lg">Mark Paid / Proceed to Check-Out</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="folio-details-402" hidden class="border-t border-outline-variant bg-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-sm">
+                  <h4 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Room Service Orders</h4>
+                  <div class="rounded border border-outline-variant bg-surface-container-lowest divide-y divide-outline-variant">
+                    <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cold Brew &amp; Almond Croissant</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Dec 28 · 09:05</span>
+                      </div>
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$18.50</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <h4 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Facility Fees &amp; Stay</h4>
+                  <div class="rounded border border-outline-variant bg-surface-container-lowest divide-y divide-outline-variant">
+                    <div class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                      <div class="flex flex-col">
+                        <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Urban Studio (2 Nights) &amp; Taxes</span>
+                        <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Dec 27 – Dec 29</span>
+                      </div>
+                      <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">$847.00</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const list = document.getElementById('folios-list');
+      const banner = document.getElementById('folio-banner');
+      const bannerText = document.getElementById('folio-banner-text');
+      const dismissBannerBtn = document.getElementById('dismiss-folio-banner');
+
+      dismissBannerBtn.addEventListener('click', () => { banner.hidden = true; });
+
+      list.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('button[data-toggle-folio]');
+        if (toggleBtn) {
+          const room = toggleBtn.getAttribute('data-toggle-folio');
+          const panel = document.getElementById('folio-details-' + room);
+          const isOpen = !panel.hidden;
+          panel.hidden = isOpen;
+          toggleBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          toggleBtn.innerHTML = isOpen
+            ? '<span data-design-text-token="label-lg">View Details</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>'
+            : '<span data-design-text-token="label-lg">Hide Details</span><span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_less</span>';
+          return;
+        }
+
+        const settleBtn = e.target.closest('button[data-settle-folio]');
+        if (settleBtn) {
+          const room = settleBtn.getAttribute('data-settle-folio');
+          const card = list.querySelector('article[data-folio-room="' + room + '"]');
+          if (!card || card.getAttribute('data-folio-status') === 'Paid') return;
+
+          card.setAttribute('data-folio-status', 'Paid');
+          const badge = card.querySelector('[data-folio-badge]');
+          badge.className = 'inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+          badge.innerHTML = '<span data-design-text-token="label-sm">Paid</span>';
+
+          const total = card.querySelector('[data-folio-total]');
+          total.textContent = '$0.00';
+
+          settleBtn.disabled = true;
+          settleBtn.className = 'inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-surface-container text-on-surface-variant border border-outline font-label text-label-lg cursor-default';
+          settleBtn.innerHTML = '<span data-design-text-token="label-lg">Settled · Checked Out</span>';
+
+          bannerText.textContent = 'Room ' + room + ' folio marked Paid and cleared for check-out.';
+          banner.hidden = false;
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

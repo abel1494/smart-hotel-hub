@@ -1,0 +1,742 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu &amp; Kitchen Management — Caelum Urban Stay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oxford-blue': '#0D1E3B',
+        'space-cadet': '#203565',
+        'floral-white': '#F4F0E8',
+        'desert-sand': '#E5CCB3',
+        'antique-brass': '#C5A28C',
+        'primary': '#203565',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#0D1E3B',
+        'on-primary-dark': '#F4F0E8',
+        'surface': '#F4F0E8',
+        'on-surface': '#0D1E3B',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-container-lowest': '#0D1E3B',
+        'surface-container-low': '#FEFCF8',
+        'on-surface-container-low': '#0D1E3B',
+        'surface-container': '#E5CCB3',
+        'on-surface-container': '#0D1E3B',
+        'surface-variant': '#E6E2DA',
+        'on-surface-variant': '#31302B',
+        'accent': '#C5A28C',
+        'on-accent': '#2B1708',
+        'outline': '#C5A28C',
+        'outline-variant': '#E5CCB3',
+        'success': '#1F5E3B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F2E9',
+        'on-success-container': '#143D26',
+        'warning': '#8C5A1E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#F7EBDD',
+        'on-warning-container': '#422B1B',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    dialog::backdrop { background-color: rgba(13, 30, 59, 0.45); }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Oxford Blue Sidebar (Shared App Shell) -->
+    <aside class="w-full lg:w-64 shrink-0 bg-primary-dark text-on-primary-dark lg:min-h-[1024px] flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-outline" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <!-- Compact Lockup: Monogram + CAELUM -->
+        <div class="flex items-center gap-gutter-md pb-gutter-md border-b border-outline">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <!-- Letter C in Floral White -->
+            <path d="M46 18.5C42.2 13.8 36.6 11 30.5 11C19.2 11 10 20.2 10 32C10 43.8 19.2 53 30.5 53C36.6 53 42.2 50.2 46 45.5" stroke="#F4F0E8" stroke-width="4.5" stroke-linecap="round"></path>
+            <!-- Architectural Arch Symbol in Antique Brass -->
+            <path d="M25 56V26C25 22.134 28.134 19 32 19C35.866 19 39 22.134 39 26V56" stroke="#C5A28C" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M32 6V58" stroke="#C5A28C" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M25 36C25 31 28 28 32 28C36 28 39 31 39 36" stroke="#C5A28C" stroke-width="2.5"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg tracking-widest text-on-primary-dark" data-design-text-token="title-lg">CAELUM</span>
+            <span class="font-label text-label-sm tracking-wider text-accent uppercase" data-design-text-token="label-sm">Urban Stay</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Operations Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../front-office-admin/FrontOfficeAdminDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../front-office-admin/FrontOfficeAdminDashboard.html#rooms" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">king_bed</span>
+            <span data-design-text-token="label-lg">Rooms &amp; Stays</span>
+          </a>
+          <a href="../kitchen-display-system/KitchenDisplaySystem.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary border border-outline font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
+              <span data-design-text-token="label-lg">Orders</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-sm rounded-full bg-accent text-on-accent font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">5</span>
+            </span>
+          </a>
+          <a href="#facilities" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">spa</span>
+            <span data-design-text-token="label-lg">Facilities</span>
+          </a>
+          <a href="#folio" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Folio</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Staff Identity Footer -->
+      <div class="p-gutter-lg border-t border-outline hidden lg:flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-full bg-primary border border-outline flex items-center justify-center text-on-primary font-label text-label-md">MB</div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-primary-dark" data-design-text-token="label-md">Marco Bellini</span>
+          <span class="font-body text-body-md text-accent" data-design-text-token="body-md">Kitchen Station 01</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-page-margin flex flex-col gap-section">
+      <!-- Page Header & Sub-Navigation -->
+      <div class="flex flex-col gap-gutter-md">
+        <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Menu &amp; Kitchen Management</h1>
+            
+          </div>
+          <button id="add-menu-item-btn" data-component-id="button-primary-dark" data-component-type="button" data-component-variant="primary-dark" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-primary-dark text-on-primary-dark font-label text-label-lg hover:bg-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer self-start sm:self-auto">
+            <span data-design-text-token="label-lg">+ Add Menu Item</span>
+          </button>
+        </header>
+
+        <nav aria-label="Orders Sub-navigation" class="flex items-center gap-gutter-lg border-b border-outline-variant">
+          <a href="../kitchen-display-system/KitchenDisplaySystem.html" class="inline-flex items-center gap-gutter-sm px-gutter-sm pb-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change -mb-px">
+            <span data-design-text-token="label-lg">Live Orders</span>
+          </a>
+          <a href="MenuKitchenManagement.html" aria-current="page" class="inline-flex items-center gap-gutter-sm px-gutter-sm pb-gutter-sm border-b-2 border-primary text-on-surface font-label text-label-lg -mb-px">
+            <span data-design-text-token="label-lg">Menu &amp; Stock</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Category Tabs & Item Count -->
+      <section aria-label="Menu Categories" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div role="tablist" aria-label="Filter menu by category" class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" role="tab" aria-selected="false" data-category-tab="Food" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">Food</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category-tab="Drinks" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">Drinks</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category-tab="Amenities" class="px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">Amenities</span>
+          </button>
+          <button type="button" role="tab" aria-selected="true" data-category-tab="All" class="px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary border border-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg">All</span>
+          </button>
+        </div>
+        <span id="menu-count-label" class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">8 items shown</span>
+      </section>
+
+      <!-- Menu Items Table -->
+      <section aria-label="Menu Inventory" class="w-full">
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="w-full bg-surface-container-lowest border border-outline rounded overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container border-b border-outline">
+              <tr>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container">
+                  <span data-design-text-token="label-md">Item</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container">
+                  <span data-design-text-token="label-md">Category</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container text-right">
+                  <span data-design-text-token="label-md">Price</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container">
+                  <span data-design-text-token="label-md">Prep Time</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container">
+                  <span data-design-text-token="label-md">Status</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container text-right">
+                  <span data-design-text-token="label-md">Edit</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="menu-tbody" class="divide-y divide-outline-variant">
+              <!-- Row 1: Food -->
+              <tr data-category="Food" data-item-id="1" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-12 h-12 shrink-0 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bakery_dining</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-on-surface item-name" data-design-text-token="label-lg">Avocado Sourdough Toast</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Poached eggs, Aleppo chili, microgreens</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Food</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums text-right item-price">
+                  <span data-design-text-token="mono-md">$18.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums item-prep">
+                  <span data-design-text-token="mono-md">12 min</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Toggle Avocado Sourdough Toast availability" class="availability-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-outline bg-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-container-lowest border border-outline transition-transform duration-state-change"></span>
+                    </button>
+                    <span class="toggle-label font-label text-label-md text-on-surface" data-design-text-token="label-md">Available</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right">
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" data-edit-item="1" aria-label="Edit Avocado Sourdough Toast" class="inline-flex items-center justify-center w-9 h-9 rounded-sm text-on-surface hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 2: Food -->
+              <tr data-category="Food" data-item-id="2" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-12 h-12 shrink-0 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lunch_dining</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-on-surface item-name" data-design-text-token="label-lg">Wagyu Burger</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Aged gruyère, brioche, rosemary fries</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Food</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums text-right item-price">
+                  <span data-design-text-token="mono-md">$28.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums item-prep">
+                  <span data-design-text-token="mono-md">18 min</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Toggle Wagyu Burger availability" class="availability-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-outline bg-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-container-lowest border border-outline transition-transform duration-state-change"></span>
+                    </button>
+                    <span class="toggle-label font-label text-label-md text-on-surface" data-design-text-token="label-md">Available</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right">
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" data-edit-item="2" aria-label="Edit Wagyu Burger" class="inline-flex items-center justify-center w-9 h-9 rounded-sm text-on-surface hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 3: Food (Sold Out) -->
+              <tr data-category="Food" data-item-id="3" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-12 h-12 shrink-0 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-on-surface item-name" data-design-text-token="label-lg">Truffle Scrambled Eggs</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Black Périgord truffle, toasted brioche</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Food</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums text-right item-price">
+                  <span data-design-text-token="mono-md">$22.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums item-prep">
+                  <span data-design-text-token="mono-md">10 min</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Toggle Truffle Scrambled Eggs availability" class="availability-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-outline bg-surface-variant transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-surface-container-lowest border border-outline transition-transform duration-state-change"></span>
+                    </button>
+                    <span class="toggle-label font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Sold Out</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right">
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" data-edit-item="3" aria-label="Edit Truffle Scrambled Eggs" class="inline-flex items-center justify-center w-9 h-9 rounded-sm text-on-surface hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 4: Drinks -->
+              <tr data-category="Drinks" data-item-id="4" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-12 h-12 shrink-0 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_cafe</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-on-surface item-name" data-design-text-token="label-lg">Oat Flat White</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Single-origin espresso, barista oat milk</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Drinks</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums text-right item-price">
+                  <span data-design-text-token="mono-md">$6.50</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums item-prep">
+                  <span data-design-text-token="mono-md">4 min</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Toggle Oat Flat White availability" class="availability-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-outline bg-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-container-lowest border border-outline transition-transform duration-state-change"></span>
+                    </button>
+                    <span class="toggle-label font-label text-label-md text-on-surface" data-design-text-token="label-md">Available</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right">
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" data-edit-item="4" aria-label="Edit Oat Flat White" class="inline-flex items-center justify-center w-9 h-9 rounded-sm text-on-surface hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 5: Drinks -->
+              <tr data-category="Drinks" data-item-id="5" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-12 h-12 shrink-0 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_bar</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-on-surface item-name" data-design-text-token="label-lg">Cold-Pressed Green Juice</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Kale, green apple, ginger, lemon</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Drinks</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums text-right item-price">
+                  <span data-design-text-token="mono-md">$9.50</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums item-prep">
+                  <span data-design-text-token="mono-md">3 min</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Toggle Cold-Pressed Green Juice availability" class="availability-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-outline bg-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-container-lowest border border-outline transition-transform duration-state-change"></span>
+                    </button>
+                    <span class="toggle-label font-label text-label-md text-on-surface" data-design-text-token="label-md">Available</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right">
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" data-edit-item="5" aria-label="Edit Cold-Pressed Green Juice" class="inline-flex items-center justify-center w-9 h-9 rounded-sm text-on-surface hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 6: Drinks (Sold Out) -->
+              <tr data-category="Drinks" data-item-id="6" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-12 h-12 shrink-0 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">wine_bar</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-on-surface item-name" data-design-text-token="label-lg">Yuzu Botanical Spritz</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Non-alcoholic yuzu, rosemary, tonic</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Drinks</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums text-right item-price">
+                  <span data-design-text-token="mono-md">$14.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums item-prep">
+                  <span data-design-text-token="mono-md">5 min</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <button type="button" role="switch" aria-checked="false" aria-label="Toggle Yuzu Botanical Spritz availability" class="availability-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-outline bg-surface-variant transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-0 rounded-full bg-surface-container-lowest border border-outline transition-transform duration-state-change"></span>
+                    </button>
+                    <span class="toggle-label font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Sold Out</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right">
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" data-edit-item="6" aria-label="Edit Yuzu Botanical Spritz" class="inline-flex items-center justify-center w-9 h-9 rounded-sm text-on-surface hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 7: Amenities -->
+              <tr data-category="Amenities" data-item-id="7" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-12 h-12 shrink-0 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">spa</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-on-surface item-name" data-design-text-token="label-lg">Aromatherapy Bath Salts</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Cedarwood &amp; hinoki mineral soak</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Amenities</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums text-right item-price">
+                  <span data-design-text-token="mono-md">$34.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums item-prep">
+                  <span data-design-text-token="mono-md">Instant</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Toggle Aromatherapy Bath Salts availability" class="availability-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-outline bg-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-container-lowest border border-outline transition-transform duration-state-change"></span>
+                    </button>
+                    <span class="toggle-label font-label text-label-md text-on-surface" data-design-text-token="label-md">Available</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right">
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" data-edit-item="7" aria-label="Edit Aromatherapy Bath Salts" class="inline-flex items-center justify-center w-9 h-9 rounded-sm text-on-surface hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 8: Amenities -->
+              <tr data-category="Amenities" data-item-id="8" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-md">
+                    <div class="w-12 h-12 shrink-0 rounded bg-surface-container-low border border-outline-variant flex items-center justify-center text-primary">
+                      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bedtime</span>
+                    </div>
+                    <div class="flex flex-col">
+                      <span class="font-label text-label-lg text-on-surface item-name" data-design-text-token="label-lg">Silk Sleep Mask Kit</span>
+                      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Mulberry silk mask with pillow mist</span>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Amenities</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums text-right item-price">
+                  <span data-design-text-token="mono-md">$24.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums item-prep">
+                  <span data-design-text-token="mono-md">Instant</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <div class="flex items-center gap-gutter-sm">
+                    <button type="button" role="switch" aria-checked="true" aria-label="Toggle Silk Sleep Mask Kit availability" class="availability-toggle relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-outline bg-accent transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <span class="toggle-knob pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-container-lowest border border-outline transition-transform duration-state-change"></span>
+                    </button>
+                    <span class="toggle-label font-label text-label-md text-on-surface" data-design-text-token="label-md">Available</span>
+                  </div>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right">
+                  <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" data-edit-item="8" aria-label="Edit Silk Sleep Mask Kit" class="inline-flex items-center justify-center w-9 h-9 rounded-sm text-on-surface hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Menu Item Modal -->
+  <dialog id="menu-item-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="menu-modal-title" class="w-full max-w-md rounded-lg bg-surface-container-lowest text-on-surface border border-outline p-0 shadow-lg">
+    <form id="menu-item-form" method="dialog" class="flex flex-col">
+      <header class="flex items-start justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-container-low">
+        <div>
+          <h2 id="menu-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Add Menu Item</h2>
+          <p class="font-body text-body-md text-on-surface-variant mt-1" data-design-text-token="body-md">Configure item pricing, category, and preparation SLA.</p>
+        </div>
+        <button id="close-menu-modal-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-surface hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="item-name-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Item Name</label>
+          <input id="item-name-input" type="text" required placeholder="e.g. Matcha Chia Pudding" class="w-full rounded-sm border-outline bg-surface-container-lowest text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="item-category-select" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Category</label>
+            <select id="item-category-select" class="w-full rounded-sm border-outline bg-surface-container-lowest text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+              <option value="Food">Food</option>
+              <option value="Drinks">Drinks</option>
+              <option value="Amenities">Amenities</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="item-price-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Price ($)</label>
+            <input id="item-price-input" type="text" required placeholder="16.00" class="w-full rounded-sm border-outline bg-surface-container-lowest text-on-surface font-mono text-mono-md focus:border-primary focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="item-prep-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Preparation Time</label>
+          <input id="item-prep-input" type="text" required placeholder="e.g. 10 min" class="w-full rounded-sm border-outline bg-surface-container-lowest text-on-surface font-mono text-mono-md focus:border-primary focus:ring-primary">
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm px-gutter-lg py-gutter-md border-t border-outline-variant bg-surface-container-low">
+        <button id="cancel-menu-modal-btn" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-primary-dark text-on-primary-dark font-label text-label-lg hover:bg-primary transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-lg">Save Item</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('[data-category-tab]');
+      const tbody = document.getElementById('menu-tbody');
+      const countLabel = document.getElementById('menu-count-label');
+      const modal = document.getElementById('menu-item-modal');
+      const modalTitle = document.getElementById('menu-modal-title');
+      const form = document.getElementById('menu-item-form');
+      const nameInput = document.getElementById('item-name-input');
+      const categorySelect = document.getElementById('item-category-select');
+      const priceInput = document.getElementById('item-price-input');
+      const prepInput = document.getElementById('item-prep-input');
+      let editingRow = null;
+
+      function updateVisibleCount() {
+        const visible = Array.from(tbody.querySelectorAll('tr')).filter(function (r) {
+          return !r.hidden;
+        }).length;
+        countLabel.textContent = visible + (visible === 1 ? ' item shown' : ' items shown');
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const selected = tab.getAttribute('data-category-tab');
+          tabs.forEach(function (t) {
+            const isSelected = t === tab;
+            t.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+            t.className = isSelected
+              ? 'px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary border border-primary font-label text-label-lg transition-colors duration-state-change cursor-pointer'
+              : 'px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer';
+          });
+
+          tbody.querySelectorAll('tr').forEach(function (row) {
+            const cat = row.getAttribute('data-category');
+            row.hidden = !(selected === 'All' || cat === selected);
+          });
+          updateVisibleCount();
+        });
+      });
+
+      tbody.addEventListener('click', function (e) {
+        const toggle = e.target.closest('.availability-toggle');
+        if (toggle) {
+          const isChecked = toggle.getAttribute('aria-checked') === 'true';
+          const next = !isChecked;
+          toggle.setAttribute('aria-checked', next ? 'true' : 'false');
+          const knob = toggle.querySelector('.toggle-knob');
+          const label = toggle.parentElement.querySelector('.toggle-label');
+          if (next) {
+            toggle.classList.remove('bg-surface-variant');
+            toggle.classList.add('bg-accent');
+            knob.classList.remove('translate-x-0');
+            knob.classList.add('translate-x-5');
+            label.textContent = 'Available';
+            label.classList.remove('text-on-surface-variant');
+            label.classList.add('text-on-surface');
+          } else {
+            toggle.classList.remove('bg-accent');
+            toggle.classList.add('bg-surface-variant');
+            knob.classList.remove('translate-x-5');
+            knob.classList.add('translate-x-0');
+            label.textContent = 'Sold Out';
+            label.classList.remove('text-on-surface');
+            label.classList.add('text-on-surface-variant');
+          }
+          return;
+        }
+
+        const editBtn = e.target.closest('button[data-edit-item]');
+        if (editBtn) {
+          editingRow = editBtn.closest('tr');
+          modalTitle.textContent = 'Edit Menu Item';
+          nameInput.value = editingRow.querySelector('.item-name').textContent.trim();
+          categorySelect.value = editingRow.getAttribute('data-category');
+          priceInput.value = editingRow.querySelector('.item-price').textContent.replace('$', '').trim();
+          prepInput.value = editingRow.querySelector('.item-prep').textContent.trim();
+          modal.showModal();
+        }
+      });
+
+      document.getElementById('add-menu-item-btn').addEventListener('click', function () {
+        editingRow = null;
+        modalTitle.textContent = 'Add Menu Item';
+        nameInput.value = '';
+        categorySelect.value = 'Food';
+        priceInput.value = '';
+        prepInput.value = '';
+        modal.showModal();
+      });
+
+      document.getElementById('close-menu-modal-btn').addEventListener('click', function () {
+        modal.close();
+      });
+
+      document.getElementById('cancel-menu-modal-btn').addEventListener('click', function () {
+        modal.close();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = nameInput.value.trim();
+        const category = categorySelect.value;
+        const price = priceInput.value.trim();
+        const prep = prepInput.value.trim();
+        if (!name || !price || !prep) return;
+
+        if (editingRow) {
+          editingRow.setAttribute('data-category', category);
+          editingRow.querySelector('.item-name').textContent = name;
+          editingRow.querySelector('.item-price span').textContent = '$' + price;
+          editingRow.querySelector('.item-prep span').textContent = prep;
+        }
+        modal.close();
+      });
+    })();
+  </script>
+
+
+</body></html>

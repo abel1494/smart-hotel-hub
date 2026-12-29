@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Co-Working &amp; Facility Booking — Caelum Urban Stay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'floral-white': '#F4F0E8',
+        'oxford-blue': '#0D1E3B',
+        'space-cadet': '#203565',
+        'desert-sand': '#E5CCB3',
+        'antique-brass': '#C5A28C',
+        'accent': '#C5A28C',
+        'on-accent': '#0D1E3B',
+        'success': '#2E5A44',
+        'on-success': '#FFFFFF',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#0D1E3B',
+        'light-on-primary': '#F4F0E8',
+        'light-secondary': '#203565',
+        'light-on-secondary': '#F4F0E8',
+        'light-surface': '#F4F0E8',
+        'light-on-surface': '#0D1E3B',
+        'light-surface-container-lowest': '#FEFCF8',
+        'light-on-surface-container-lowest': '#0D1E3B',
+        'light-surface-container': '#E5CCB3',
+        'light-on-surface-container': '#0D1E3B',
+        'light-surface-variant': '#E6E2DA',
+        'light-on-surface-variant': '#484741',
+        'light-outline': '#797770',
+        'light-outline-variant': '#E5CCB3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Lockup Contextual Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../home-hub-dashboard/HomeHubDashboard.html" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change" aria-label="Back to Home Hub">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <a href="../home-hub-dashboard/HomeHubDashboard.html" class="inline-flex items-center gap-gutter-xs" aria-label="Caelum Home">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M54 22.5C49.6 18.4 43.8 16 37.5 16C23.4 16 12 26.7 12 40C12 53.3 23.4 64 37.5 64C43.8 64 49.6 61.6 54 57.5" stroke="#0D1E3B" stroke-width="4.5" stroke-linecap="round"></path>
+            <line x1="38" y1="6" x2="38" y2="74" stroke="#C5A28C" stroke-width="2.4" stroke-linecap="round"></line>
+            <path d="M27 56V36C27 28 32.5 22 38 18C43.5 22 49 28 49 36V56" stroke="#C5A28C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M32.5 56V41C32.5 36.5 35.2 33 38 30.5C40.8 33 43.5 36.5 43.5 41V56" stroke="#C5A28C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-display text-headline-md tracking-wider text-light-on-surface uppercase" data-design-text-token="headline-md">CAELUM</span>
+        </a>
+      </div>
+
+      
+    </header>
+
+    <!-- Page Title -->
+    <section class="flex flex-col gap-gutter-xs">
+      <h1 class="font-display text-display-lg-mobile text-light-on-surface" data-design-text-token="display-lg-mobile">Spaces &amp; Facilities</h1>
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Reserve a quiet space or wellness session for today.</p>
+    </section>
+
+    <!-- Facility Selector -->
+    <!-- COMPONENT: tabs-with-icon -->
+    <section aria-label="Facility selector" data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="flex flex-col gap-gutter-md">
+      <div role="tablist" aria-label="Facility options" class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button role="tab" data-facility="Meeting Pod A" data-rate="$20 / hr" aria-selected="true" class="facility-tab shrink-0 inline-flex items-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-full bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">meeting_room</span>
+          <span data-design-text-token="label-lg">Meeting Pod A</span>
+        </button>
+        <button role="tab" data-facility="Co-Working Desk" data-rate="Complimentary" aria-selected="false" class="facility-tab shrink-0 inline-flex items-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">desk</span>
+          <span data-design-text-token="label-lg">Co-Working Desk</span>
+        </button>
+        <button role="tab" data-facility="Gym" data-rate="Complimentary" aria-selected="false" class="facility-tab shrink-0 inline-flex items-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-accent" aria-hidden="true">fitness_center</span>
+          <span data-design-text-token="label-lg">Gym</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Time Slot Grid -->
+    <section aria-labelledby="slots-heading" class="flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h2 id="slots-heading" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Today, Dec 29</h2>
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            <span class="w-2.5 h-2.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest"></span>
+            Available
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-light-surface-variant"></span>
+            Booked
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" disabled class="slot-btn py-gutter-md px-gutter-sm rounded-md bg-light-surface-variant text-light-on-surface-variant opacity-60 line-through font-mono text-mono-sm tabular-nums cursor-not-allowed" data-design-text-token="mono-sm">09:00 AM</button>
+        <button type="button" onclick="selectSlot(this, &#39;10:00 AM – 11:00 AM&#39;)" class="slot-btn py-gutter-md px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm tabular-nums hover:border-light-primary transition-colors duration-state-change" data-design-text-token="mono-sm">10:00 AM</button>
+        <button type="button" disabled class="slot-btn py-gutter-md px-gutter-sm rounded-md bg-light-surface-variant text-light-on-surface-variant opacity-60 line-through font-mono text-mono-sm tabular-nums cursor-not-allowed" data-design-text-token="mono-sm">11:00 AM</button>
+        <button type="button" onclick="selectSlot(this, &#39;01:00 PM – 02:00 PM&#39;)" class="slot-btn py-gutter-md px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm tabular-nums hover:border-light-primary transition-colors duration-state-change" data-design-text-token="mono-sm">01:00 PM</button>
+        <button type="button" onclick="selectSlot(this, &#39;02:00 PM – 03:00 PM&#39;)" class="slot-btn py-gutter-md px-gutter-sm rounded-md bg-light-secondary text-light-on-secondary font-mono text-mono-sm tabular-nums transition-colors duration-state-change" data-design-text-token="mono-sm">02:00 PM</button>
+        <button type="button" onclick="selectSlot(this, &#39;04:00 PM – 05:00 PM&#39;)" class="slot-btn py-gutter-md px-gutter-sm rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm tabular-nums hover:border-light-primary transition-colors duration-state-change" data-design-text-token="mono-sm">04:00 PM</button>
+      </div>
+    </section>
+
+    <!-- Booking Confirmation & QR Pass Card -->
+    <!-- COMPONENT: card-elevated -->
+    <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl flex flex-col gap-gutter-lg">
+      <header class="flex items-start justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-secondary uppercase tracking-wider" data-design-text-token="label-sm">Confirmed Pass</span>
+          <h2 id="pass-facility" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Meeting Pod A</h2>
+          <p id="pass-time" class="font-body text-body-md text-light-on-surface-variant tabular-nums text-balance" data-design-text-token="body-md">Today, Dec 29 • 02:00 PM – 03:00 PM</p>
+        </div>
+        <span id="pass-rate" class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">$20 / hr</span>
+      </header>
+
+      <!-- Temporary QR Pass for Staff Scanning -->
+      <div class="flex flex-col items-center gap-gutter-md py-gutter-sm">
+        <div class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant">
+          <svg class="w-36 h-36" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Temporary QR Pass for Meeting Pod A">
+            <!-- Corner Finders -->
+            <rect x="8" y="8" width="28" height="28" rx="4" stroke="#0D1E3B" stroke-width="5"></rect>
+            <rect x="17" y="17" width="10" height="10" rx="1.5" fill="#C5A28C"></rect>
+            <rect x="84" y="8" width="28" height="28" rx="4" stroke="#0D1E3B" stroke-width="5"></rect>
+            <rect x="93" y="17" width="10" height="10" rx="1.5" fill="#C5A28C"></rect>
+            <rect x="8" y="84" width="28" height="28" rx="4" stroke="#0D1E3B" stroke-width="5"></rect>
+            <rect x="17" y="93" width="10" height="10" rx="1.5" fill="#C5A28C"></rect>
+            <!-- Matrix Modules -->
+            <rect x="46" y="10" width="8" height="8" fill="#0D1E3B"></rect>
+            <rect x="60" y="10" width="8" height="8" fill="#0D1E3B"></rect>
+            <rect x="46" y="24" width="8" height="14" fill="#0D1E3B"></rect>
+            <rect x="60" y="28" width="14" height="8" fill="#0D1E3B"></rect>
+            <rect x="10" y="46" width="14" height="8" fill="#0D1E3B"></rect>
+            <rect x="30" y="46" width="8" height="14" fill="#0D1E3B"></rect>
+            <rect x="46" y="46" width="14" height="14" rx="2" fill="#203565"></rect>
+            <rect x="68" y="46" width="10" height="8" fill="#0D1E3B"></rect>
+            <rect x="86" y="46" width="14" height="8" fill="#0D1E3B"></rect>
+            <rect x="104" y="46" width="8" height="16" fill="#0D1E3B"></rect>
+            <rect x="10" y="64" width="8" height="10" fill="#0D1E3B"></rect>
+            <rect x="24" y="68" width="14" height="8" fill="#0D1E3B"></rect>
+            <rect x="46" y="68" width="8" height="14" fill="#0D1E3B"></rect>
+            <rect x="62" y="64" width="12" height="12" fill="#0D1E3B"></rect>
+            <rect x="84" y="68" width="10" height="10" fill="#0D1E3B"></rect>
+            <rect x="46" y="92" width="14" height="8" fill="#0D1E3B"></rect>
+            <rect x="68" y="86" width="8" height="14" fill="#0D1E3B"></rect>
+            <rect x="84" y="86" width="16" height="8" fill="#0D1E3B"></rect>
+            <rect x="104" y="86" width="8" height="24" fill="#0D1E3B"></rect>
+            <rect x="68" y="104" width="24" height="8" fill="#0D1E3B"></rect>
+          </svg>
+        </div>
+        <div class="flex flex-col items-center gap-gutter-xs text-center">
+          <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">CAELUM-402-POD-1400</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Present QR pass to concierge or door scanner</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <script>
+    const facilityTabs = Array.from(document.querySelectorAll('.facility-tab'));
+    facilityTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        facilityTabs.forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.classList.remove('bg-light-secondary', 'text-light-on-secondary');
+          t.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.classList.add('bg-light-secondary', 'text-light-on-secondary');
+        tab.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+        document.getElementById('pass-facility').textContent = tab.dataset.facility;
+        document.getElementById('pass-rate').textContent = tab.dataset.rate;
+      });
+    });
+
+    function selectSlot(btn, range) {
+      document.querySelectorAll('.slot-btn:not([disabled])').forEach(b => {
+        b.classList.remove('bg-light-secondary', 'text-light-on-secondary');
+        b.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+      });
+      btn.classList.add('bg-light-secondary', 'text-light-on-secondary');
+      btn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+      document.getElementById('pass-time').textContent = 'Today, Dec 29 • ' + range;
+    }
+  </script>
+
+
+</body></html>

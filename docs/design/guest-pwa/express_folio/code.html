@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Express Folio — Caelum Urban Stay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'floral-white': '#F4F0E8',
+        'oxford-blue': '#0D1E3B',
+        'space-cadet': '#203565',
+        'desert-sand': '#E5CCB3',
+        'antique-brass': '#C5A28C',
+        'accent': '#C5A28C',
+        'on-accent': '#0D1E3B',
+        'success': '#2E5A44',
+        'on-success': '#FFFFFF',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#0D1E3B',
+        'light-on-primary': '#F4F0E8',
+        'light-secondary': '#203565',
+        'light-on-secondary': '#F4F0E8',
+        'light-surface': '#F4F0E8',
+        'light-on-surface': '#0D1E3B',
+        'light-surface-container-lowest': '#FEFCF8',
+        'light-on-surface-container-lowest': '#0D1E3B',
+        'light-surface-container': '#E5CCB3',
+        'light-on-surface-container': '#0D1E3B',
+        'light-surface-variant': '#E6E2DA',
+        'light-on-surface-variant': '#484741',
+        'light-outline': '#797770',
+        'light-outline-variant': '#E5CCB3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="flex flex-col gap-gutter-xl">
+      <!-- Compact Lockup Contextual Header -->
+      <header class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../home-hub-dashboard/HomeHubDashboard.html" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change" aria-label="Back to Home Hub">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <a href="../home-hub-dashboard/HomeHubDashboard.html" class="inline-flex items-center gap-gutter-xs" aria-label="Caelum Home">
+            <svg class="w-7 h-7 shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M54 22.5C49.6 18.4 43.8 16 37.5 16C23.4 16 12 26.7 12 40C12 53.3 23.4 64 37.5 64C43.8 64 49.6 61.6 54 57.5" stroke="#0D1E3B" stroke-width="4.5" stroke-linecap="round"></path>
+              <line x1="38" y1="6" x2="38" y2="74" stroke="#C5A28C" stroke-width="2.4" stroke-linecap="round"></line>
+              <path d="M27 56V36C27 28 32.5 22 38 18C43.5 22 49 28 49 36V56" stroke="#C5A28C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              <path d="M32.5 56V41C32.5 36.5 35.2 33 38 30.5C40.8 33 43.5 36.5 43.5 41V56" stroke="#C5A28C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span class="font-display text-headline-md tracking-wider text-light-on-surface uppercase" data-design-text-token="headline-md">CAELUM</span>
+          </a>
+        </div>
+
+        
+      </header>
+
+      <!-- Page Title & Active Stay Metadata -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-display text-display-lg-mobile text-light-on-surface" data-design-text-token="display-lg-mobile">Express Folio</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Elena Vance • Dec 27 – Dec 30, 2026</p>
+      </section>
+
+      <!-- Itemized Stay Charges -->
+      <section aria-labelledby="charges-heading" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 id="charges-heading" class="font-label text-label-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-sm">Itemized Stay Charges</h2>
+
+        <ul class="flex flex-col divide-y divide-light-outline-variant">
+          <li class="py-gutter-md flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Suite 402 (2 Nights)</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Dec 27 – Dec 28 • Room Rate</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-sm">$580.00</span>
+          </li>
+
+          <li class="py-gutter-md flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Truffle Brioche &amp; Espresso</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Dec 28, 08:45 AM • Room Service</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-sm">$30.00</span>
+          </li>
+
+          <li class="py-gutter-md flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Meeting Pod A (2 Hours)</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Dec 28, 02:00 PM • Co-Working</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-sm">$40.00</span>
+          </li>
+
+          <li class="py-gutter-md flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Seared Sea Bass Bowl</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Dec 28, 07:20 PM • Room Service</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-sm">$34.00</span>
+          </li>
+
+          <li class="py-gutter-md flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Garment Steaming</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Dec 29, 09:00 AM • Housekeeping</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-sm">$18.00</span>
+          </li>
+
+          <li class="pt-gutter-md flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Taxes &amp; Hospitality Fee</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Local occupancy &amp; service</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface tabular-nums shrink-0" data-design-text-token="mono-sm">$46.00</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Total Due & Express Check-Out CTA -->
+    <section aria-label="Total amount due" class="flex flex-col gap-gutter-md">
+      <div class="rounded-lg bg-light-secondary text-light-on-secondary p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-desert-sand uppercase tracking-wider" data-design-text-token="label-sm">Total Due Before Check-Out</span>
+          <span class="font-body text-body-md text-light-on-secondary" data-design-text-token="body-md">Card ending in •••• 4821</span>
+        </div>
+        <span class="font-mono text-mono-lg text-light-on-secondary tabular-nums" data-design-text-token="mono-lg">$748.00</span>
+      </div>
+
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="this.querySelector(&#39;span&#39;).textContent=&#39;Express Check-Out Scheduled&#39;; this.disabled=true;" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-70">
+        <span data-design-text-token="label-lg">Confirm Express Check-Out</span>
+      </button>
+    </section>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Task Inbox — Caelum Urban Stay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oxford-blue': '#0D1E3B',
+        'space-cadet': '#203565',
+        'floral-white': '#F4F0E8',
+        'desert-sand': '#E5CCB3',
+        'antique-brass': '#C5A28C',
+        'primary': '#0D1E3B',
+        'on-primary': '#F4F0E8',
+        'secondary': '#203565',
+        'on-secondary': '#F4F0E8',
+        'surface': '#F4F0E8',
+        'on-surface': '#0D1E3B',
+        'on-surface-variant': '#374766',
+        'surface-container-low': '#FEFCF8',
+        'surface-container': '#E5CCB3',
+        'on-surface-container': '#0D1E3B',
+        'surface-container-high': '#EAD5BF',
+        'accent': '#C5A28C',
+        'on-accent': '#0D1E3B',
+        'outline': '#4F5E7F',
+        'outline-variant': '#C9C6BF',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+        'success-container': '#D7F0D9',
+        'on-success-container': '#0B3B10',
+        'warning': '#755846',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE4',
+        'on-warning-container': '#2B1708',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Oxford Blue App Bar with Compact Lockup -->
+    <header class="sticky top-0 z-20 bg-primary text-on-primary px-gutter-md py-gutter-sm flex items-center justify-between border-b border-secondary">
+      <!-- Compact Lockup: Icon + CAELUM -->
+      <div class="flex items-center gap-gutter-sm" aria-label="Caelum">
+        <svg width="28" height="32" viewBox="0 0 72 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M51.5 22.4C47.8 18.6 42.6 16.5 36.6 16.5C23.8 16.5 14.5 26.2 14.5 40C14.5 53.8 23.8 63.5 36.6 63.5C42.9 63.5 48.2 61.1 51.8 57.1L54.4 59.8C49.9 64.6 43.7 67.5 36.2 67.5C20.9 67.5 9.5 55.9 9.5 40C9.5 24.1 20.9 12.5 36.2 12.5C43.5 12.5 49.6 15.2 54.1 19.7L51.5 22.4Z" fill="#F4F0E8"></path>
+          <path d="M27.5 10V69M44.5 10V69M36 4V76" stroke="#C5A28C" stroke-width="2.6" stroke-linecap="round"></path>
+          <path d="M27.5 46C27.5 37.5 32.2 31 36 27C39.8 31 44.5 37.5 44.5 46" stroke="#C5A28C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-display text-headline-md tracking-widest text-on-primary uppercase" data-design-text-token="headline-md">
+          CAELUM
+        </span>
+      </div>
+
+      <!-- Live Queue Status -->
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary">
+        <span class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+        
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md px-gutter-md pt-gutter-md pb-24">
+
+      <!-- Page Heading + Filter Tabs -->
+      <section aria-label="Task filters" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-baseline justify-between">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Task List</h1>
+          
+        </div>
+
+        <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+          
+        </div>
+      </section>
+
+      <!-- Task Cards List -->
+      <section aria-label="Active tasks" class="flex flex-col gap-gutter-md" id="task-list">
+
+        <!-- Task Card 1: Urgent SLA (Antique Brass timer alert) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="delivery" data-step="0" class="task-card w-full rounded-lg bg-surface-container p-gutter-md flex flex-col gap-gutter-sm border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-headline text-headline-lg text-on-surface-container" data-design-text-token="headline-lg">Room 804</h2>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Ready for Delivery</span>
+              </span>
+            </div>
+            <!-- SLA Timer Alert -->
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-accent text-on-accent font-mono text-mono-md tabular-nums">
+              <span class="material-symbols-outlined text-label-lg" aria-hidden="true">timer</span>
+              <span data-design-text-token="mono-md">14:22</span>
+            </span>
+          </header>
+
+          <p class="font-body text-body-md text-on-surface-container text-pretty" data-design-text-token="body-md">
+            Deliver 2x oat flat whites and chilled sparkling water. Guest requested quiet knock.
+          </p>
+
+          <footer class="pt-gutter-xs">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="advanceTask(this)" class="w-full min-h-12 px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-secondary active:scale-[0.99] transition-colors duration-state-change ease-state-change flex items-center justify-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">arrow_forward</span>
+              <span class="btn-label" data-design-text-token="label-lg">Accept</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Task Card 2: Housekeeping (In Progress -> On The Way) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="housekeeping" data-step="1" class="task-card w-full rounded-lg bg-surface-container p-gutter-md flex flex-col gap-gutter-sm border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-headline text-headline-lg text-on-surface-container" data-design-text-token="headline-lg">Room 412</h2>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-secondary bg-surface-container-low text-secondary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Housekeeping</span>
+              </span>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-mono text-mono-md tabular-nums">
+              <span class="material-symbols-outlined text-label-lg text-accent" aria-hidden="true">schedule</span>
+              <span data-design-text-token="mono-md">06:15</span>
+            </span>
+          </header>
+
+          <p class="font-body text-body-md text-on-surface-container text-pretty" data-design-text-token="body-md">
+            Full linen refresh and 2 extra hypoallergenic pillows before 15:00 VIP arrival.
+          </p>
+
+          <footer class="pt-gutter-xs">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" onclick="advanceTask(this)" class="w-full min-h-12 px-gutter-lg py-gutter-sm rounded-md bg-secondary text-on-secondary font-label text-label-lg hover:bg-primary active:scale-[0.99] transition-colors duration-state-change ease-state-change flex items-center justify-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">directions_walk</span>
+              <span class="btn-label" data-design-text-token="label-lg">On The Way</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Task Card 3: Housekeeping -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="housekeeping" data-step="0" class="task-card w-full rounded-lg bg-surface-container p-gutter-md flex flex-col gap-gutter-sm border border-outline-variant">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 class="font-headline text-headline-lg text-on-surface-container" data-design-text-token="headline-lg">Room 615</h2>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full border border-secondary bg-surface-container-low text-secondary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Housekeeping</span>
+              </span>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-low text-on-surface font-mono text-mono-md tabular-nums">
+              <span class="material-symbols-outlined text-label-lg text-accent" aria-hidden="true">schedule</span>
+              <span data-design-text-token="mono-md">02:48</span>
+            </span>
+          </header>
+
+          <p class="font-body text-body-md text-on-surface-container text-pretty" data-design-text-token="body-md">
+            Restock bathrobes and refill espresso pods; turndown service requested.
+          </p>
+
+          <footer class="pt-gutter-xs">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="advanceTask(this)" class="w-full min-h-12 px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-secondary active:scale-[0.99] transition-colors duration-state-change ease-state-change flex items-center justify-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">arrow_forward</span>
+              <span class="btn-label" data-design-text-token="label-lg">Accept</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-20 max-w-md mx-auto bg-primary text-on-primary border-t border-secondary px-gutter-sm py-gutter-xs">
+      <ul class="grid grid-cols-3 gap-gutter-xs">
+        <li>
+          <a href="#tasks" aria-current="page" class="min-h-12 flex flex-col items-center justify-center gap-gutter-xs rounded-md text-accent">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">checklist</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Tasks</span>
+          </a>
+        </li>
+        <li>
+          <a href="#scanner" class="min-h-12 flex flex-col items-center justify-center gap-gutter-xs rounded-md text-on-primary hover:text-accent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">qr_code_scanner</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">QR Scanner</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile" class="min-h-12 flex flex-col items-center justify-center gap-gutter-xs rounded-md text-on-primary hover:text-accent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    function filterTasks(category, activeBtn) {
+      var tabs = document.querySelectorAll('[role="tab"]');
+      tabs.forEach(function (tab) {
+        tab.setAttribute('aria-selected', 'false');
+        tab.setAttribute('tabindex', '-1');
+        tab.classList.remove('bg-secondary', 'text-on-secondary');
+        tab.classList.add('bg-surface-container-low', 'border', 'border-outline-variant', 'text-on-surface');
+      });
+      activeBtn.setAttribute('aria-selected', 'true');
+      activeBtn.setAttribute('tabindex', '0');
+      activeBtn.classList.remove('bg-surface-container-low', 'border', 'border-outline-variant', 'text-on-surface');
+      activeBtn.classList.add('bg-secondary', 'text-on-secondary');
+
+      var cards = document.querySelectorAll('.task-card');
+      cards.forEach(function (card) {
+        if (category === 'all' || card.getAttribute('data-category') === category) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function advanceTask(btn) {
+      var card = btn.closest('.task-card');
+      var step = parseInt(card.getAttribute('data-step') || '0', 10);
+      var label = btn.querySelector('.btn-label');
+      var icon = btn.querySelector('.material-symbols-outlined');
+
+      if (step === 0) {
+        card.setAttribute('data-step', '1');
+        label.textContent = 'On The Way';
+        icon.textContent = 'directions_walk';
+        btn.classList.remove('bg-primary', 'text-on-primary');
+        btn.classList.add('bg-secondary', 'text-on-secondary');
+      } else if (step === 1) {
+        card.setAttribute('data-step', '2');
+        label.textContent = 'Completed';
+        icon.textContent = 'check_circle';
+        btn.classList.remove('bg-secondary', 'text-on-secondary');
+        btn.classList.add('bg-success', 'text-on-success');
+        icon.classList.remove('text-accent');
+      }
+    }
+  </script>
+
+
+</body></html>

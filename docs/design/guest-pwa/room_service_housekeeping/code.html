@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Service &amp; Housekeeping — Caelum Urban Stay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'floral-white': '#F4F0E8',
+        'oxford-blue': '#0D1E3B',
+        'space-cadet': '#203565',
+        'desert-sand': '#E5CCB3',
+        'antique-brass': '#C5A28C',
+        'accent': '#C5A28C',
+        'on-accent': '#0D1E3B',
+        'success': '#2E5A44',
+        'on-success': '#FFFFFF',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'light-primary': '#0D1E3B',
+        'light-on-primary': '#F4F0E8',
+        'light-secondary': '#203565',
+        'light-on-secondary': '#F4F0E8',
+        'light-surface': '#F4F0E8',
+        'light-on-surface': '#0D1E3B',
+        'light-surface-container-lowest': '#FEFCF8',
+        'light-on-surface-container-lowest': '#0D1E3B',
+        'light-surface-container': '#E5CCB3',
+        'light-on-surface-container': '#0D1E3B',
+        'light-surface-variant': '#E6E2DA',
+        'light-on-surface-variant': '#484741',
+        'light-outline': '#797770',
+        'light-outline-variant': '#E5CCB3',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '2px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto px-page-margin pt-gutter-xl pb-28 flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Lockup Contextual Header -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../home-hub-dashboard/HomeHubDashboard.html" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:border-light-primary transition-colors duration-state-change" aria-label="Back to Home Hub">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <a href="../home-hub-dashboard/HomeHubDashboard.html" class="inline-flex items-center gap-gutter-xs" aria-label="Caelum Home">
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M54 22.5C49.6 18.4 43.8 16 37.5 16C23.4 16 12 26.7 12 40C12 53.3 23.4 64 37.5 64C43.8 64 49.6 61.6 54 57.5" stroke="#0D1E3B" stroke-width="4.5" stroke-linecap="round"></path>
+            <line x1="38" y1="6" x2="38" y2="74" stroke="#C5A28C" stroke-width="2.4" stroke-linecap="round"></line>
+            <path d="M27 56V36C27 28 32.5 22 38 18C43.5 22 49 28 49 36V56" stroke="#C5A28C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M32.5 56V41C32.5 36.5 35.2 33 38 30.5C40.8 33 43.5 36.5 43.5 41V56" stroke="#C5A28C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-display text-headline-md tracking-wider text-light-on-surface uppercase" data-design-text-token="headline-md">CAELUM</span>
+        </a>
+      </div>
+
+      
+    </header>
+
+    <!-- Page Title -->
+    <section class="flex flex-col gap-gutter-xs">
+      <h1 class="font-display text-display-lg-mobile text-light-on-surface" data-design-text-token="display-lg-mobile">In-Room Catalog</h1>
+      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Delivered directly to Room 402.</p>
+    </section>
+
+    <!-- Minimalist Category Tabs -->
+    <!-- COMPONENT: tabs-horizontal -->
+    <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-lg">
+      <div role="tablist" aria-label="Catalog categories" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
+        <button role="tab" id="tab-food" aria-selected="true" aria-controls="panel-food" tabindex="0" class="catalog-tab py-gutter-sm px-gutter-md rounded-sm bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Food</span>
+        </button>
+        <button role="tab" id="tab-drinks" aria-selected="false" aria-controls="panel-drinks" tabindex="-1" class="catalog-tab py-gutter-sm px-gutter-md rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Drinks</span>
+        </button>
+        <button role="tab" id="tab-amenities" aria-selected="false" aria-controls="panel-amenities" tabindex="-1" class="catalog-tab py-gutter-sm px-gutter-md rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Amenities</span>
+        </button>
+      </div>
+
+      <!-- Food Panel -->
+      <div role="tabpanel" id="panel-food" aria-labelledby="tab-food" tabindex="0" class="flex flex-col gap-gutter-md">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Truffle Brioche Toast</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Soft-scrambled eggs, shaved black truffle</p>
+          </div>
+          <footer class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$22.00</span>
+            <button type="button" onclick="addToCart(&#39;Truffle Brioche Toast&#39;, 22)" aria-label="Add Truffle Brioche Toast" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Artisan Mezze Plate</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Whipped labneh, warm flatbread, olives</p>
+          </div>
+          <footer class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$26.00</span>
+            <button type="button" onclick="addToCart(&#39;Artisan Mezze Plate&#39;, 26)" aria-label="Add Artisan Mezze Plate" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Seared Sea Bass Bowl</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Farro, charred broccolini, citrus jus</p>
+          </div>
+          <footer class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$34.00</span>
+            <button type="button" onclick="addToCart(&#39;Seared Sea Bass Bowl&#39;, 34)" aria-label="Add Seared Sea Bass Bowl" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Warm Valrhona Tart</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dark chocolate ganache, sea salt</p>
+          </div>
+          <footer class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$16.00</span>
+            <button type="button" onclick="addToCart(&#39;Warm Valrhona Tart&#39;, 16)" aria-label="Add Warm Valrhona Tart" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Drinks Panel -->
+      <div role="tabpanel" id="panel-drinks" aria-labelledby="tab-drinks" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Single-Origin Espresso</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ethiopian washed roast, double shot</p>
+          </div>
+          <footer class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$8.00</span>
+            <button type="button" onclick="addToCart(&#39;Single-Origin Espresso&#39;, 8)" aria-label="Add Single-Origin Espresso" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Matcha Oat Cortado</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ceremonial Uji matcha, steamed oat milk</p>
+          </div>
+          <footer class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$9.00</span>
+            <button type="button" onclick="addToCart(&#39;Matcha Oat Cortado&#39;, 9)" aria-label="Add Matcha Oat Cortado" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Sparkling Yuzu Tonic</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Cold-pressed yuzu, botanical tonic</p>
+          </div>
+          <footer class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$11.00</span>
+            <button type="button" onclick="addToCart(&#39;Sparkling Yuzu Tonic&#39;, 11)" aria-label="Add Sparkling Yuzu Tonic" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Amenities Panel (Housekeeping) -->
+      <div role="tabpanel" id="panel-amenities" aria-labelledby="tab-amenities" tabindex="0" hidden class="flex flex-col gap-gutter-md">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Extra Feather Pillows</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Hypoallergenic down pair</p>
+          </div>
+          <footer class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Complimentary</span>
+            <button type="button" onclick="addToCart(&#39;Extra Feather Pillows&#39;, 0)" aria-label="Add Extra Feather Pillows" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Evening Turndown Service</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Fresh linens &amp; bedside water</p>
+          </div>
+          <footer class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Complimentary</span>
+            <button type="button" onclick="addToCart(&#39;Evening Turndown Service&#39;, 0)" aria-label="Add Evening Turndown Service" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </footer>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Garment Steaming</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">2-hour express press &amp; return</p>
+          </div>
+          <footer class="flex items-center gap-gutter-md shrink-0">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">$18.00</span>
+            <button type="button" onclick="addToCart(&#39;Garment Steaming&#39;, 18)" aria-label="Add Garment Steaming" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Floating Cart Bar -->
+  <aside aria-label="Order cart" class="fixed bottom-gutter-lg left-0 right-0 px-page-margin z-20 max-w-md mx-auto">
+    <div class="rounded-lg bg-light-primary text-light-on-primary p-gutter-md pl-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <span id="cart-count" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-accent text-on-accent font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2</span>
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-desert-sand" data-design-text-token="label-sm">Room 402 Order</span>
+          <span id="cart-total" class="font-mono text-mono-sm text-light-on-primary tabular-nums" data-design-text-token="mono-sm">$30.00</span>
+        </div>
+      </div>
+      <a href="../express-folio/ExpressFolio.html" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-secondary text-light-on-secondary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change" data-design-text-token="label-lg">
+        <span>Charge to Room</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </div>
+  </aside>
+
+  <script>
+    let itemCount = 2;
+    let totalAmount = 30;
+
+    function addToCart(name, price) {
+      itemCount += 1;
+      totalAmount += price;
+      document.getElementById('cart-count').textContent = itemCount;
+      document.getElementById('cart-total').textContent = '$' + totalAmount.toFixed(2);
+    }
+
+    const tabs = Array.from(document.querySelectorAll('.catalog-tab'));
+    const panels = ['panel-food', 'panel-drinks', 'panel-amenities'].map(id => document.getElementById(id));
+
+    function activateTab(tabId) {
+      tabs.forEach((t, i) => {
+        const selected = t.id === tabId;
+        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        t.setAttribute('tabindex', selected ? '0' : '-1');
+        if (selected) {
+          t.classList.add('bg-light-secondary', 'text-light-on-secondary');
+          t.classList.remove('text-light-on-surface-variant');
+          panels[i].removeAttribute('hidden');
+        } else {
+          t.classList.remove('bg-light-secondary', 'text-light-on-secondary');
+          t.classList.add('text-light-on-surface-variant');
+          panels[i].setAttribute('hidden', '');
+        }
+      });
+    }
+
+    tabs.forEach(t => t.addEventListener('click', () => activateTab(t.id)));
+    if (window.location.search.includes('tab=amenities')) {
+      activateTab('tab-amenities');
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Caelum Urban Stay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oxford-blue': '#0D1E3B',
+        'space-cadet': '#203565',
+        'floral-white': '#F4F0E8',
+        'desert-sand': '#E5CCB3',
+        'antique-brass': '#C5A28C',
+        'primary': '#0D1E3B',
+        'on-primary': '#F4F0E8',
+        'secondary': '#203565',
+        'on-secondary': '#F4F0E8',
+        'surface': '#F4F0E8',
+        'on-surface': '#0D1E3B',
+        'on-surface-variant': '#374766',
+        'surface-container-low': '#FEFCF8',
+        'surface-container': '#E5CCB3',
+        'on-surface-container': '#0D1E3B',
+        'surface-container-high': '#EAD5BF',
+        'accent': '#C5A28C',
+        'on-accent': '#0D1E3B',
+        'outline': '#4F5E7F',
+        'outline-variant': '#C9C6BF',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+        'success-container': '#D7F0D9',
+        'on-success-container': '#0B3B10',
+        'warning': '#755846',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE4',
+        'on-warning-container': '#2B1708',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Red Hat Text"', 'sans-serif'],
+        'label': ['"Red Hat Text"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Oxford Blue App Bar with Compact Lockup (Matching Real-Time Task Inbox) -->
+    <header class="sticky top-0 z-20 bg-primary text-on-primary px-gutter-md py-gutter-sm flex items-center justify-between border-b border-secondary">
+      <!-- Compact Lockup: Icon + CAELUM -->
+      <div class="flex items-center gap-gutter-sm" aria-label="Caelum">
+        <svg width="28" height="32" viewBox="0 0 72 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M51.5 22.4C47.8 18.6 42.6 16.5 36.6 16.5C23.8 16.5 14.5 26.2 14.5 40C14.5 53.8 23.8 63.5 36.6 63.5C42.9 63.5 48.2 61.1 51.8 57.1L54.4 59.8C49.9 64.6 43.7 67.5 36.2 67.5C20.9 67.5 9.5 55.9 9.5 40C9.5 24.1 20.9 12.5 36.2 12.5C43.5 12.5 49.6 15.2 54.1 19.7L51.5 22.4Z" fill="#F4F0E8"></path>
+          <path d="M27.5 10V69M44.5 10V69M36 4V76" stroke="#C5A28C" stroke-width="2.6" stroke-linecap="round"></path>
+          <path d="M27.5 46C27.5 37.5 32.2 31 36 27C39.8 31 44.5 37.5 44.5 46" stroke="#C5A28C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <span class="font-display text-headline-md tracking-widest text-on-primary uppercase" data-design-text-token="headline-md">
+          CAELUM
+        </span>
+      </div>
+
+      <!-- Live Queue Status -->
+      <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary">
+        <span id="header-duty-dot" class="w-2 h-2 rounded-full bg-accent" aria-hidden="true"></span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-md px-gutter-md pt-gutter-md pb-24">
+
+      <!-- Page Heading -->
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Profile</h1>
+
+      <!-- 1. Profile Header Card -->
+      <section aria-label="Staff identity" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-container p-gutter-md border border-outline-variant flex items-center gap-gutter-md">
+        <!-- Initials Avatar -->
+        <div class="w-16 h-16 shrink-0 rounded-full bg-primary text-on-primary border-2 border-accent flex items-center justify-center" aria-hidden="true">
+          <span class="font-headline text-headline-md text-on-primary" data-design-text-token="headline-md">EV</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs min-w-0">
+          <h2 class="font-headline text-headline-md text-on-surface-container" data-design-text-token="headline-md">
+            Elena Vance
+          </h2>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm">
+              <span data-design-text-token="label-sm">Room Service Runner</span>
+            </span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-container flex items-center gap-gutter-xs" data-design-text-token="body-md">
+            <span class="material-symbols-outlined text-title-md text-on-surface-container" aria-hidden="true">schedule</span>
+            <span>Shift A · Floors 3–9</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Compact "On Duty" Toggle Switch Card -->
+      <section aria-label="Duty status" class="rounded-lg bg-surface-container-low px-gutter-md py-gutter-sm border border-outline-variant flex items-center justify-between gap-gutter-md min-h-16">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-md text-accent" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications_active</span>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">On Duty</span>
+            <span id="duty-subtitle" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Receiving live task dispatches</span>
+          </div>
+        </div>
+
+        <button type="button" role="switch" aria-checked="true" aria-label="Toggle On Duty status" onclick="toggleSwitch(this, &#39;duty&#39;)" class="relative inline-flex h-8 w-14 shrink-0 items-center rounded-full bg-primary p-1 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <span class="switch-thumb inline-block h-6 w-6 translate-x-6 rounded-full bg-accent transition-transform duration-state-change ease-state-change"></span>
+        </button>
+      </section>
+
+      <!-- 3. 2-Column Summary Card -->
+      <section aria-label="Shift performance summary" class="grid grid-cols-2 gap-gutter-sm items-stretch">
+        <article class="h-full rounded-lg bg-surface-container p-gutter-md border border-outline-variant flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-container uppercase tracking-wider" data-design-text-token="label-sm">Completed Today</span>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span class="font-headline text-display-lg-mobile text-on-surface-container tabular-nums" data-design-text-token="display-lg-mobile">12</span>
+            <span class="font-body text-body-md text-on-surface-container" data-design-text-token="body-md">tasks</span>
+          </div>
+        </article>
+
+        <article class="h-full rounded-lg bg-surface-container p-gutter-md border border-outline-variant flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-container uppercase tracking-wider" data-design-text-token="label-sm">Avg. SLA</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-headline-md text-on-surface-container" aria-hidden="true">timer</span>
+            <span class="font-mono text-headline-md text-on-surface-container tabular-nums" data-design-text-token="headline-md">06:40</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4. Simple Settings List -->
+      <section aria-label="App settings" class="rounded-lg bg-surface-container-low border border-outline-variant divide-y divide-outline-variant">
+        <!-- Task Alert Sound Toggle -->
+        <div class="px-gutter-md py-gutter-sm min-h-14 flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">volume_up</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Task Alert Sound</span>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Toggle Task Alert Sound" onclick="toggleSwitch(this, &#39;sound&#39;)" class="relative inline-flex h-8 w-14 shrink-0 items-center rounded-full bg-primary p-1 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            <span class="switch-thumb inline-block h-6 w-6 translate-x-6 rounded-full bg-accent transition-transform duration-state-change ease-state-change"></span>
+          </button>
+        </div>
+
+        <!-- Change Password -->
+        <button type="button" class="w-full px-gutter-md py-gutter-sm min-h-14 flex items-center justify-between gap-gutter-md text-left hover:bg-surface-container-high transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-b-lg">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-accent" aria-hidden="true">lock_reset</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Change Password</span>
+          </div>
+          <span class="material-symbols-outlined text-headline-md text-on-surface-variant" aria-hidden="true">chevron_right</span>
+        </button>
+      </section>
+
+      <!-- Sign Out Button -->
+      <div class="pt-gutter-sm mt-auto">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-12 px-gutter-lg py-gutter-sm rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-secondary active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-surface transition-colors duration-state-change ease-state-change flex items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Sign Out</span>
+        </button>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Profile Highlighted) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-20 max-w-md mx-auto bg-primary text-on-primary border-t border-secondary px-gutter-sm py-gutter-xs">
+      <ul class="grid grid-cols-3 gap-gutter-xs">
+        <li>
+          <a href="#tasks" class="min-h-12 flex flex-col items-center justify-center gap-gutter-xs rounded-md text-on-primary hover:text-accent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">checklist</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Tasks</span>
+          </a>
+        </li>
+        <li>
+          <a href="#scanner" class="min-h-12 flex flex-col items-center justify-center gap-gutter-xs rounded-md text-on-primary hover:text-accent transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">qr_code_scanner</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">QR Scanner</span>
+          </a>
+        </li>
+        <li>
+          <a href="#profile" aria-current="page" class="min-h-12 flex flex-col items-center justify-center gap-gutter-xs rounded-md text-accent">
+            <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    function toggleSwitch(btn, kind) {
+      var isChecked = btn.getAttribute('aria-checked') === 'true';
+      var next = !isChecked;
+      btn.setAttribute('aria-checked', String(next));
+      var thumb = btn.querySelector('.switch-thumb');
+
+      if (next) {
+        btn.classList.remove('bg-outline-variant');
+        btn.classList.add('bg-primary');
+        thumb.classList.remove('translate-x-0', 'bg-surface-container-low');
+        thumb.classList.add('translate-x-6', 'bg-accent');
+      } else {
+        btn.classList.remove('bg-primary');
+        btn.classList.add('bg-outline-variant');
+        thumb.classList.remove('translate-x-6', 'bg-accent');
+        thumb.classList.add('translate-x-0', 'bg-surface-container-low');
+      }
+
+      if (kind === 'duty') {
+        var sub = document.getElementById('duty-subtitle');
+        var dot = document.getElementById('header-duty-dot');
+        if (next) {
+          sub.textContent = 'Receiving live task dispatches';
+          dot.classList.remove('bg-outline-variant');
+          dot.classList.add('bg-accent');
+        } else {
+          sub.textContent = 'Paused — off shift';
+          dot.classList.remove('bg-accent');
+          dot.classList.add('bg-outline-variant');
+        }
+      }
+    }
+  </script>
+
+
+</body></html>

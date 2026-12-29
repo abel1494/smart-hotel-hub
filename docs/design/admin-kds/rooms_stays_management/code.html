@@ -1,0 +1,743 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooms &amp; Stays Management — Caelum Urban Stay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'oxford-blue': '#0D1E3B',
+        'space-cadet': '#203565',
+        'floral-white': '#F4F0E8',
+        'desert-sand': '#E5CCB3',
+        'antique-brass': '#C5A28C',
+        'primary': '#203565',
+        'on-primary': '#FFFFFF',
+        'primary-dark': '#0D1E3B',
+        'on-primary-dark': '#F4F0E8',
+        'surface': '#F4F0E8',
+        'on-surface': '#0D1E3B',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-container-lowest': '#0D1E3B',
+        'surface-container-low': '#FEFCF8',
+        'on-surface-container-low': '#0D1E3B',
+        'surface-container': '#E5CCB3',
+        'on-surface-container': '#0D1E3B',
+        'surface-variant': '#E6E2DA',
+        'on-surface-variant': '#31302B',
+        'accent': '#C5A28C',
+        'on-accent': '#2B1708',
+        'outline': '#C5A28C',
+        'outline-variant': '#E5CCB3',
+        'success': '#1F5E3B',
+        'on-success': '#FFFFFF',
+        'success-container': '#E3F2E9',
+        'on-success-container': '#143D26',
+        'warning': '#8C5A1E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#F7EBDD',
+        'on-warning-container': '#422B1B',
+        'error': '#93000A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Libre Baskerville"', 'sans-serif'],
+        'headline': ['"Libre Baskerville"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"PT Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Oxford Blue Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 bg-primary-dark text-on-primary-dark lg:min-h-[1024px] flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-outline" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="p-gutter-lg flex flex-col gap-gutter-xl">
+        <!-- Compact Lockup: Monogram + CAELUM -->
+        <div class="flex items-center gap-gutter-md pb-gutter-md border-b border-outline">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="shrink-0">
+            <path d="M46 18.5C42.2 13.8 36.6 11 30.5 11C19.2 11 10 20.2 10 32C10 43.8 19.2 53 30.5 53C36.6 53 42.2 50.2 46 45.5" stroke="#F4F0E8" stroke-width="4.5" stroke-linecap="round"></path>
+            <path d="M25 56V26C25 22.134 28.134 19 32 19C35.866 19 39 22.134 39 26V56" stroke="#C5A28C" stroke-width="2.5" stroke-linecap="round"></path>
+            <path d="M32 6V58" stroke="#C5A28C" stroke-width="2" stroke-linecap="round"></path>
+            <path d="M25 36C25 31 28 28 32 28C36 28 39 31 39 36" stroke="#C5A28C" stroke-width="2.5"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg tracking-widest text-on-primary-dark" data-design-text-token="title-lg">CAELUM</span>
+            <span class="font-label text-label-sm tracking-wider text-accent uppercase" data-design-text-token="label-sm">Urban Stay</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation (Exact 5 items) -->
+        <nav aria-label="Operations Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../front-office-admin/FrontOfficeAdminDashboard.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="RoomsStaysManagement.html" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary border border-outline font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">king_bed</span>
+            <span data-design-text-token="label-lg">Rooms &amp; Stays</span>
+          </a>
+          <a href="../kitchen-display-system/KitchenDisplaySystem.html" class="flex items-center justify-between px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
+              <span data-design-text-token="label-lg">Orders</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-sm rounded-full bg-accent text-on-accent font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">5</span>
+            </span>
+          </a>
+          <a href="../facilities-bookings-management/FacilitiesBookingsManagement.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">spa</span>
+            <span data-design-text-token="label-lg">Facilities</span>
+          </a>
+          <a href="#folio" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change ease-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Folio</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Staff Identity Footer -->
+      <div class="p-gutter-lg border-t border-outline hidden lg:flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded-full bg-primary border border-outline flex items-center justify-center text-on-primary font-label text-label-md">CL</div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-md text-on-primary-dark" data-design-text-token="label-md">Clara Lin</span>
+          <span class="font-body text-body-md text-accent" data-design-text-token="body-md">Front Desk Lead</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-page-margin flex flex-col gap-section">
+      <!-- Page Header -->
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Rooms &amp; Stays Management</h1>
+          
+        </div>
+        <button id="open-drawer-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer self-start sm:self-auto">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-lg">Check-In Guest</span>
+        </button>
+      </header>
+
+      <!-- Live Feedback Toast (Hidden by default) -->
+      <div id="rooms-banner" hidden role="status" class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md rounded bg-success-container text-on-success-container border border-outline">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+          <span id="rooms-banner-text" class="font-label text-label-lg" data-design-text-token="label-lg">Room status updated.</span>
+        </div>
+        <button id="dismiss-rooms-banner" type="button" aria-label="Dismiss notice" class="inline-flex items-center justify-center w-8 h-8 rounded-sm hover:bg-surface-container cursor-pointer">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Room Status Summary Cards -->
+      <section aria-label="Room Status Summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+        <!-- Available -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Available</h2>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Ready</span>
+            </span>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <p id="count-available" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">3</p>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Vacant &amp; inspected</span>
+          </div>
+        </article>
+
+        <!-- Occupied -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Occupied</h2>
+            <span data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+              <span data-design-text-token="label-sm">In-House</span>
+            </span>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <p id="count-occupied" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">3</p>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Active guest stays</span>
+          </div>
+        </article>
+
+        <!-- Cleaning -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Cleaning</h2>
+            <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Turnover</span>
+            </span>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <p id="count-cleaning" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">1</p>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Housekeeping queue</span>
+          </div>
+        </article>
+
+        <!-- Maintenance -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-surface-container-lowest border border-outline rounded p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-label text-label-md uppercase tracking-wider text-on-surface-variant" data-design-text-token="label-md">Maintenance</h2>
+            <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Hold</span>
+            </span>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <p id="count-maintenance" class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">1</p>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Engineering hold</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Rooms & Stays Table Section -->
+      <section aria-label="Rooms and Stays Directory" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Room Directory</h2>
+          <div role="tablist" aria-label="Filter rooms by status" class="flex flex-wrap items-center gap-gutter-xs">
+            <button type="button" role="tab" aria-selected="true" data-filter-status="All" class="px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-md">All</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter-status="Available" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-md hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-md">Available</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter-status="Occupied" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-md hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-md">Occupied</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter-status="Cleaning" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-md hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-md">Cleaning</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter-status="Maintenance" class="px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-md hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-md">Maintenance</span>
+            </button>
+          </div>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded border border-outline bg-surface-container-lowest">
+          <table class="w-full border-collapse text-left">
+            <thead class="bg-surface-container border-b border-outline">
+              <tr>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container">
+                  <span data-design-text-token="label-md">Room</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container">
+                  <span data-design-text-token="label-md">Room Type</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container">
+                  <span data-design-text-token="label-md">Status</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container">
+                  <span data-design-text-token="label-md">Guest Name</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container">
+                  <span data-design-text-token="label-md">Expected Check-Out</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md font-label text-label-md uppercase tracking-wider text-on-surface-container text-right">
+                  <span data-design-text-token="label-md">Action</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="rooms-stays-tbody" class="divide-y divide-outline-variant">
+              <tr data-room="301" data-type="Skyline King" data-status="Occupied" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">
+                  <span data-design-text-token="mono-md">301</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                  <span data-design-text-token="body-md">Skyline King</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md status-cell">
+                  <span data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Occupied</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface guest-cell">
+                  <span data-design-text-token="body-md">Elena Rostova</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums checkout-cell">
+                  <span data-design-text-token="mono-sm">Dec 30 · 11:00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right action-cell">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-action="checkout" data-room="301" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">Check-Out</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-room="302" data-type="Urban Studio" data-status="Cleaning" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">
+                  <span data-design-text-token="mono-md">302</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                  <span data-design-text-token="body-md">Urban Studio</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md status-cell">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Cleaning</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant guest-cell">
+                  <span data-design-text-token="body-md">—</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums checkout-cell">
+                  <span data-design-text-token="mono-sm">—</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right action-cell">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-action="mark-ready" data-room="302" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">Mark Ready</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-room="304" data-type="Urban Studio" data-status="Available" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">
+                  <span data-design-text-token="mono-md">304</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                  <span data-design-text-token="body-md">Urban Studio</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md status-cell">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Available</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant guest-cell">
+                  <span data-design-text-token="body-md">—</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums checkout-cell">
+                  <span data-design-text-token="mono-sm">—</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right action-cell">
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-action="checkin" data-room="304" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">Check-In</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-room="306" data-type="Garden Loft" data-status="Maintenance" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">
+                  <span data-design-text-token="mono-md">306</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                  <span data-design-text-token="body-md">Garden Loft</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md status-cell">
+                  <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Maintenance</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant guest-cell">
+                  <span data-design-text-token="body-md">—</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums checkout-cell">
+                  <span data-design-text-token="mono-sm">—</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right action-cell">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-action="mark-ready" data-room="306" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">Mark Ready</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-room="401" data-type="Corner Suite" data-status="Occupied" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">
+                  <span data-design-text-token="mono-md">401</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                  <span data-design-text-token="body-md">Corner Suite</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md status-cell">
+                  <span data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Occupied</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface guest-cell">
+                  <span data-design-text-token="body-md">Sora Takahashi</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums checkout-cell">
+                  <span data-design-text-token="mono-sm">Dec 29 · 12:00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right action-cell">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-action="checkout" data-room="401" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">Check-Out</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-room="405" data-type="Skyline King" data-status="Available" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">
+                  <span data-design-text-token="mono-md">405</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                  <span data-design-text-token="body-md">Skyline King</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md status-cell">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Available</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant guest-cell">
+                  <span data-design-text-token="body-md">—</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums checkout-cell">
+                  <span data-design-text-token="mono-sm">—</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right action-cell">
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-action="checkin" data-room="405" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">Check-In</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-room="501" data-type="Corner Suite" data-status="Occupied" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">
+                  <span data-design-text-token="mono-md">501</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                  <span data-design-text-token="body-md">Corner Suite</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md status-cell">
+                  <span data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Occupied</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface guest-cell">
+                  <span data-design-text-token="body-md">Nadia Al-Mansoor</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums checkout-cell">
+                  <span data-design-text-token="mono-sm">Dec 31 · 11:00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right action-cell">
+                  <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-action="checkout" data-room="501" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">Check-Out</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr data-room="504" data-type="Garden Loft" data-status="Available" class="hover:bg-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-md text-on-surface tabular-nums">
+                  <span data-design-text-token="mono-md">504</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">
+                  <span data-design-text-token="body-md">Garden Loft</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md status-cell">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Available</span>
+                  </span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant guest-cell">
+                  <span data-design-text-token="body-md">—</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums checkout-cell">
+                  <span data-design-text-token="mono-sm">—</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md text-right action-cell">
+                  <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-action="checkin" data-room="504" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark transition-colors duration-state-change cursor-pointer">
+                    <span data-design-text-token="label-lg">Check-In</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating / Open Check-In Guest Modal Drawer -->
+  <div id="drawer-backdrop" class="fixed inset-0 z-30 bg-primary-dark/30" aria-hidden="true" hidden></div>
+  <aside id="checkin-drawer" role="dialog" aria-modal="true" aria-labelledby="checkin-drawer-title" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" class="fixed inset-y-0 right-0 z-40 w-full max-w-md bg-surface-container-lowest text-on-surface border-l border-outline shadow-xl flex flex-col justify-between" hidden>
+    <div class="flex flex-col flex-1 overflow-y-auto">
+      <header class="flex items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md border-b border-outline-variant bg-primary-dark text-on-primary-dark">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="checkin-drawer-title" class="font-headline text-headline-md text-on-primary-dark" data-design-text-token="headline-md">Check-In Guest</h2>
+          <p id="drawer-room-subtitle" class="font-body text-body-md text-accent" data-design-text-token="body-md">Room 304 · Urban Studio</p>
+        </div>
+        <button id="close-drawer-btn" type="button" aria-label="Close Check-In Guest drawer" class="inline-flex items-center justify-center w-8 h-8 rounded-sm text-on-primary-dark hover:bg-primary transition-colors duration-state-change cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="checkin-form" class="p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="drawer-room-select" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Room Assignment</label>
+          <select id="drawer-room-select" name="room" class="w-full rounded-sm border border-outline bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="304" selected>304 — Urban Studio</option>
+            <option value="405">405 — Skyline King</option>
+            <option value="504">504 — Garden Loft</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="guest-name-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Guest Name</label>
+          <input id="guest-name-input" name="guestName" type="text" required placeholder="e.g. Julian Mercer" value="Julian Mercer" class="w-full rounded-sm border border-outline bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="guest-email-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Guest Email</label>
+          <input id="guest-email-input" name="guestEmail" type="email" required placeholder="guest@domain.com" value="j.mercer@atelier-mercer.com" class="w-full rounded-sm border border-outline bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-sm bg-surface-container-low border border-outline-variant mt-1">
+            <span class="material-symbols-outlined text-title-md text-accent shrink-0" aria-hidden="true">key</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">6-digit PIN will be emailed automatically</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="checkout-datetime-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Expected Check-Out Date/Time</label>
+          <input id="checkout-datetime-input" name="checkoutDateTime" type="datetime-local" required value="2026-12-30T11:00" class="w-full rounded-sm border border-outline bg-surface-container-lowest px-gutter-md py-gutter-sm font-mono text-mono-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+      </form>
+    </div>
+
+    <footer class="flex items-center justify-end gap-gutter-sm px-gutter-lg py-gutter-md border-t border-outline-variant bg-surface-container-low">
+      <button id="cancel-drawer-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer">
+        <span data-design-text-token="label-lg">Cancel</span>
+      </button>
+      <button id="submit-checkin-btn" form="checkin-form" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark transition-colors duration-state-change cursor-pointer">
+        <span data-design-text-token="label-lg">Complete Check-In</span>
+      </button>
+    </footer>
+  </aside>
+
+  <script>
+    (function () {
+      const drawer = document.getElementById('checkin-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const openDrawerBtn = document.getElementById('open-drawer-btn');
+      const closeDrawerBtn = document.getElementById('close-drawer-btn');
+      const cancelDrawerBtn = document.getElementById('cancel-drawer-btn');
+      const checkinForm = document.getElementById('checkin-form');
+      const roomSelect = document.getElementById('drawer-room-select');
+      const roomSubtitle = document.getElementById('drawer-room-subtitle');
+      const guestNameInput = document.getElementById('guest-name-input');
+      const guestEmailInput = document.getElementById('guest-email-input');
+      const checkoutInput = document.getElementById('checkout-datetime-input');
+      const tbody = document.getElementById('rooms-stays-tbody');
+      const banner = document.getElementById('rooms-banner');
+      const bannerText = document.getElementById('rooms-banner-text');
+      const dismissBannerBtn = document.getElementById('dismiss-rooms-banner');
+      const filterTabs = document.querySelectorAll('[data-filter-status]');
+
+      let activeFilter = 'All';
+
+      function openDrawer(roomNumber) {
+        if (roomNumber) {
+          roomSelect.value = roomNumber;
+        }
+        const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+        if (selectedOption) {
+          const parts = selectedOption.textContent.split('—');
+          roomSubtitle.textContent = 'Room ' + parts[0].trim() + (parts[1] ? ' · ' + parts[1].trim() : '');
+        }
+        drawer.hidden = false;
+        backdrop.hidden = false;
+      }
+
+      function closeDrawer() {
+        drawer.hidden = true;
+        backdrop.hidden = true;
+      }
+
+      function showBanner(message) {
+        bannerText.textContent = message;
+        banner.hidden = false;
+      }
+
+      function formatCheckout(isoValue) {
+        if (!isoValue) return '—';
+        const d = new Date(isoValue);
+        if (Number.isNaN(d.getTime())) return isoValue;
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        const hh = String(d.getHours()).padStart(2, '0');
+        const mm = String(d.getMinutes()).padStart(2, '0');
+        return months[d.getMonth()] + ' ' + d.getDate() + ' · ' + hh + ':' + mm;
+      }
+
+      function updateCounts() {
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        const counts = { Available: 0, Occupied: 0, Cleaning: 0, Maintenance: 0 };
+        rows.forEach((row) => {
+          const st = row.getAttribute('data-status');
+          if (counts[st] !== undefined) counts[st] += 1;
+        });
+        document.getElementById('count-available').textContent = counts.Available;
+        document.getElementById('count-occupied').textContent = counts.Occupied;
+        document.getElementById('count-cleaning').textContent = counts.Cleaning;
+        document.getElementById('count-maintenance').textContent = counts.Maintenance;
+      }
+
+      function applyFilter(status) {
+        activeFilter = status;
+        filterTabs.forEach((tab) => {
+          const isMatch = tab.getAttribute('data-filter-status') === status;
+          tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          if (isMatch) {
+            tab.className = 'px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change cursor-pointer';
+          } else {
+            tab.className = 'px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-md hover:bg-surface-container transition-colors duration-state-change cursor-pointer';
+          }
+        });
+        tbody.querySelectorAll('tr').forEach((row) => {
+          row.hidden = status !== 'All' && row.getAttribute('data-status') !== status;
+        });
+      }
+
+      function renderRowState(row, status, guestName, checkoutText) {
+        const room = row.getAttribute('data-room');
+        row.setAttribute('data-status', status);
+        const statusCell = row.querySelector('.status-cell');
+        const guestCell = row.querySelector('.guest-cell');
+        const checkoutCell = row.querySelector('.checkout-cell');
+        const actionCell = row.querySelector('.action-cell');
+
+        if (status === 'Occupied') {
+          statusCell.innerHTML = '<span data-component-id="badge-occupied" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-container border border-outline font-label text-label-sm"><span data-design-text-token="label-sm">Occupied</span></span>';
+          guestCell.className = 'px-gutter-lg py-gutter-md font-body text-body-md text-on-surface guest-cell';
+          guestCell.innerHTML = '<span data-design-text-token="body-md">' + guestName + '</span>';
+          checkoutCell.className = 'px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface tabular-nums checkout-cell';
+          checkoutCell.innerHTML = '<span data-design-text-token="mono-sm">' + checkoutText + '</span>';
+          actionCell.innerHTML = '<button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-action="checkout" data-room="' + room + '" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer"><span data-design-text-token="label-lg">Check-Out</span></button>';
+        } else if (status === 'Cleaning') {
+          statusCell.innerHTML = '<span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm"><span data-design-text-token="label-sm">Cleaning</span></span>';
+          guestCell.className = 'px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant guest-cell';
+          guestCell.innerHTML = '<span data-design-text-token="body-md">—</span>';
+          checkoutCell.className = 'px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums checkout-cell';
+          checkoutCell.innerHTML = '<span data-design-text-token="mono-sm">—</span>';
+          actionCell.innerHTML = '<button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" data-action="mark-ready" data-room="' + room + '" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-surface-container-lowest text-on-surface border border-outline font-label text-label-lg hover:bg-surface-container transition-colors duration-state-change cursor-pointer"><span data-design-text-token="label-lg">Mark Ready</span></button>';
+        } else if (status === 'Available') {
+          statusCell.innerHTML = '<span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm"><span data-design-text-token="label-sm">Available</span></span>';
+          guestCell.className = 'px-gutter-lg py-gutter-md font-body text-body-md text-on-surface-variant guest-cell';
+          guestCell.innerHTML = '<span data-design-text-token="body-md">—</span>';
+          checkoutCell.className = 'px-gutter-lg py-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums checkout-cell';
+          checkoutCell.innerHTML = '<span data-design-text-token="mono-sm">—</span>';
+          actionCell.innerHTML = '<button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" data-action="checkin" data-room="' + room + '" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-lg hover:bg-primary-dark transition-colors duration-state-change cursor-pointer"><span data-design-text-token="label-lg">Check-In</span></button>';
+        }
+        updateCounts();
+        applyFilter(activeFilter);
+      }
+
+      openDrawerBtn.addEventListener('click', () => openDrawer());
+      closeDrawerBtn.addEventListener('click', closeDrawer);
+      cancelDrawerBtn.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      dismissBannerBtn.addEventListener('click', () => { banner.hidden = true; });
+
+      roomSelect.addEventListener('change', () => {
+        const opt = roomSelect.options[roomSelect.selectedIndex];
+        const parts = opt.textContent.split('—');
+        roomSubtitle.textContent = 'Room ' + parts[0].trim() + (parts[1] ? ' · ' + parts[1].trim() : '');
+      });
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => applyFilter(tab.getAttribute('data-filter-status')));
+      });
+
+      tbody.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const room = btn.getAttribute('data-room');
+        const row = tbody.querySelector('tr[data-room="' + room + '"]');
+        if (!row) return;
+
+        if (action === 'checkin') {
+          openDrawer(room);
+        } else if (action === 'checkout') {
+          renderRowState(row, 'Cleaning', '—', '—');
+          showBanner('Room ' + room + ' checked out and queued for housekeeping.');
+        } else if (action === 'mark-ready') {
+          renderRowState(row, 'Available', '—', '—');
+          showBanner('Room ' + room + ' marked Available for check-in.');
+        }
+      });
+
+      checkinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const room = roomSelect.value;
+        const guestName = guestNameInput.value.trim();
+        const guestEmail = guestEmailInput.value.trim();
+        const checkoutText = formatCheckout(checkoutInput.value);
+        const row = tbody.querySelector('tr[data-room="' + room + '"]');
+        if (row && guestName) {
+          renderRowState(row, 'Occupied', guestName, checkoutText);
+          closeDrawer();
+          showBanner('Checked in ' + guestName + ' to Room ' + room + '. 6-digit PIN emailed to ' + guestEmail + '.');
+        }
+      });
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>
