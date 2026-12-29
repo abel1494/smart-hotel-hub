@@ -46,6 +46,15 @@ func (h *FacilityHandler) List(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"facilities": facilities})
 }
 
+func (h *FacilityHandler) ListBookings(c *gin.Context) {
+	bookings, err := h.queries.ListFacilityBookings(c.Request.Context())
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to list facility bookings"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"bookings": bookings})
+}
+
 type createFacilityRequest struct {
 	Name                string  `json:"name" binding:"required"`
 	Description         string  `json:"description"`

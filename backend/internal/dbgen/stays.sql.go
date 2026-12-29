@@ -265,6 +265,69 @@ func (q *Queries) ListActiveOrdersForStay(ctx context.Context, stayID pgtype.UUI
 	return items, nil
 }
 
+const listActiveStays = `-- name: ListActiveStays :many
+SELECT s.id::text AS id, s.room_id::text AS room_id, s.guest_name, s.guest_email,
+       s.status, s.checked_in_at, s.expected_checkout_at, s.room_paid, s.created_at,
+       r.room_number, r.floor, r.room_type, r.status AS room_status,
+       r.rate_per_night::float8 AS room_rate_per_night
+FROM stays s
+JOIN rooms r ON r.id = s.room_id
+WHERE s.status = 'ACTIVE'
+ORDER BY r.room_number
+`
+
+type ListActiveStaysRow struct {
+	ID                 string             `json:"id"`
+	RoomID             string             `json:"room_id"`
+	GuestName          string             `json:"guest_name"`
+	GuestEmail         string             `json:"guest_email"`
+	Status             string             `json:"status"`
+	CheckedInAt        pgtype.Timestamptz `json:"checked_in_at"`
+	ExpectedCheckoutAt pgtype.Timestamptz `json:"expected_checkout_at"`
+	RoomPaid           bool               `json:"room_paid"`
+	CreatedAt          pgtype.Timestamptz `json:"created_at"`
+	RoomNumber         string             `json:"room_number"`
+	Floor              int32              `json:"floor"`
+	RoomType           string             `json:"room_type"`
+	RoomStatus         string             `json:"room_status"`
+	RoomRatePerNight   float64            `json:"room_rate_per_night"`
+}
+
+func (q *Queries) ListActiveStays(ctx context.Context) ([]ListActiveStaysRow, error) {
+	rows, err := q.db.Query(ctx, listActiveStays)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListActiveStaysRow{}
+	for rows.Next() {
+		var i ListActiveStaysRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.RoomID,
+			&i.GuestName,
+			&i.GuestEmail,
+			&i.Status,
+			&i.CheckedInAt,
+			&i.ExpectedCheckoutAt,
+			&i.RoomPaid,
+			&i.CreatedAt,
+			&i.RoomNumber,
+			&i.Floor,
+			&i.RoomType,
+			&i.RoomStatus,
+			&i.RoomRatePerNight,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listOrdersByStayID = `-- name: ListOrdersByStayID :many
 SELECT o.id::text AS id, o.stay_id::text AS stay_id, o.room_id::text AS room_id, o.type, o.status,
        o.note, o.total_amount::float8 AS total_amount, o.payment_status, o.payment_method, o.paid_at,

@@ -294,6 +294,75 @@ func (q *Queries) ListFacilities(ctx context.Context) ([]ListFacilitiesRow, erro
 	return items, nil
 }
 
+const listFacilityBookings = `-- name: ListFacilityBookings :many
+SELECT b.id::text AS id, b.facility_id::text AS facility_id, f.name AS facility_name,
+       b.stay_id::text AS stay_id, s.guest_name, r.room_number,
+       b.slot_start, b.slot_end, b.qr_pass_token, b.status, b.checked_in_at,
+       b.fee_amount::float8 AS fee_amount, b.payment_status, b.payment_method,
+       b.paid_at, b.created_at
+FROM facility_bookings b
+JOIN facilities f ON f.id = b.facility_id
+JOIN stays s ON s.id = b.stay_id
+JOIN rooms r ON r.id = s.room_id
+ORDER BY b.slot_start DESC
+`
+
+type ListFacilityBookingsRow struct {
+	ID            string             `json:"id"`
+	FacilityID    string             `json:"facility_id"`
+	FacilityName  string             `json:"facility_name"`
+	StayID        string             `json:"stay_id"`
+	GuestName     string             `json:"guest_name"`
+	RoomNumber    string             `json:"room_number"`
+	SlotStart     pgtype.Timestamptz `json:"slot_start"`
+	SlotEnd       pgtype.Timestamptz `json:"slot_end"`
+	QrPassToken   string             `json:"qr_pass_token"`
+	Status        string             `json:"status"`
+	CheckedInAt   pgtype.Timestamptz `json:"checked_in_at"`
+	FeeAmount     float64            `json:"fee_amount"`
+	PaymentStatus string             `json:"payment_status"`
+	PaymentMethod *string            `json:"payment_method"`
+	PaidAt        pgtype.Timestamptz `json:"paid_at"`
+	CreatedAt     pgtype.Timestamptz `json:"created_at"`
+}
+
+func (q *Queries) ListFacilityBookings(ctx context.Context) ([]ListFacilityBookingsRow, error) {
+	rows, err := q.db.Query(ctx, listFacilityBookings)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListFacilityBookingsRow{}
+	for rows.Next() {
+		var i ListFacilityBookingsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.FacilityID,
+			&i.FacilityName,
+			&i.StayID,
+			&i.GuestName,
+			&i.RoomNumber,
+			&i.SlotStart,
+			&i.SlotEnd,
+			&i.QrPassToken,
+			&i.Status,
+			&i.CheckedInAt,
+			&i.FeeAmount,
+			&i.PaymentStatus,
+			&i.PaymentMethod,
+			&i.PaidAt,
+			&i.CreatedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listFacilityBookingsByStayID = `-- name: ListFacilityBookingsByStayID :many
 SELECT b.id::text AS id, b.facility_id::text AS facility_id, b.stay_id::text AS stay_id,
        b.slot_start, b.slot_end, b.qr_pass_token, b.status, b.checked_in_at,

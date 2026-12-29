@@ -79,6 +79,8 @@ func New(cfg *config.Config, db *pgxpool.Pool, rdb *redis.Client, rabbit *amqp.C
 		api.PATCH("/rooms/:id/status", auth.RequireAuth(authManager),
 			auth.RequireRoles("admin", "front_office", "housekeeping"), roomHandler.UpdateStatus)
 
+		api.GET("/stays", auth.RequireAuth(authManager),
+			auth.RequireRoles("admin", "front_office"), stayHandler.ListActive)
 		api.POST("/stays/check-in", auth.RequireAuth(authManager),
 			auth.RequireRoles("admin", "front_office"), stayHandler.CheckIn)
 		api.POST("/stays/:id/check-out", auth.RequireAuth(authManager),
@@ -111,6 +113,8 @@ func New(cfg *config.Config, db *pgxpool.Pool, rdb *redis.Client, rabbit *amqp.C
 			auth.RequireRoles("admin"), facilityHandler.Create)
 		api.PATCH("/facilities/:id", auth.RequireAuth(authManager),
 			auth.RequireRoles("admin"), facilityHandler.UpdateActive)
+		api.GET("/facilities/bookings", auth.RequireAuth(authManager),
+			auth.RequireRoles("admin", "front_office"), facilityHandler.ListBookings)
 		api.POST("/facilities/bookings", auth.RequireGuestAuth(authManager, guestSessions), facilityHandler.CreateBooking)
 		api.POST("/facilities/verify-qr", auth.RequireAuth(authManager),
 			auth.RequireRoles("facility_guard", "guard", "runner", "admin"), facilityHandler.VerifyQR)

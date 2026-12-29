@@ -65,3 +65,13 @@ UPDATE facility_bookings
 SET payment_status = 'PAID', payment_method = $2, paid_at = now()
 WHERE stay_id = $1 AND payment_status = 'UNPAID' AND status <> 'CANCELLED'
 RETURNING id::text AS id, fee_amount::float8 AS fee_amount;
+
+-- name: ListActiveStays :many
+SELECT s.id::text AS id, s.room_id::text AS room_id, s.guest_name, s.guest_email,
+       s.status, s.checked_in_at, s.expected_checkout_at, s.room_paid, s.created_at,
+       r.room_number, r.floor, r.room_type, r.status AS room_status,
+       r.rate_per_night::float8 AS room_rate_per_night
+FROM stays s
+JOIN rooms r ON r.id = s.room_id
+WHERE s.status = 'ACTIVE'
+ORDER BY r.room_number;

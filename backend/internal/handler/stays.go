@@ -36,6 +36,15 @@ func NewStayHandler(pool *pgxpool.Pool, queries *dbgen.Queries, guestSvc *guest.
 	return &StayHandler{pool: pool, queries: queries, guest: guestSvc, mailer: m, logger: logger, events: publisher, hub: hub}
 }
 
+func (h *StayHandler) ListActive(c *gin.Context) {
+	stays, err := h.queries.ListActiveStays(c.Request.Context())
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to list active stays"})
+		return
+	}
+	c.JSON(http.StatusOK, gin.H{"stays": stays})
+}
+
 type checkInRequest struct {
 	RoomID             string `json:"room_id" binding:"required"`
 	GuestName          string `json:"guest_name" binding:"required"`
