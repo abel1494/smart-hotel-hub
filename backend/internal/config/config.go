@@ -19,9 +19,12 @@ type Config struct {
 	RabbitMQURL        string
 	SMTPHost           string
 	SMTPPort           int
+	SMTPUsername       string
+	SMTPPassword       string
 	MailFrom           string
 	JWTSecret          string
 	JWTTTL             time.Duration
+	GuestTokenTTL      time.Duration
 	CORSAllowedOrigins []string
 	PublicWebURL       string
 	PublicAPIURL       string
@@ -40,9 +43,12 @@ func Load() (*Config, error) {
 		RabbitMQURL:        getEnv("RABBITMQ_URL", ""),
 		SMTPHost:           getEnv("SMTP_HOST", ""),
 		SMTPPort:           getEnvInt("SMTP_PORT", 1025),
+		SMTPUsername:       getEnv("SMTP_USERNAME", ""),
+		SMTPPassword:       getEnv("SMTP_PASSWORD", ""),
 		MailFrom:           getEnv("MAIL_FROM", "Smart Hotel Hub <noreply@smarthotel.local>"),
 		JWTSecret:          getEnv("JWT_SECRET", ""),
 		JWTTTL:             time.Duration(getEnvInt("JWT_TTL_HOURS", 24)) * time.Hour,
+		GuestTokenTTL:      time.Duration(getEnvInt("GUEST_TOKEN_TTL_HOURS", 12)) * time.Hour,
 		CORSAllowedOrigins: splitCSV(getEnv("CORS_ALLOWED_ORIGINS", "")),
 		PublicWebURL:       getEnv("PUBLIC_WEB_URL", ""),
 		PublicAPIURL:       getEnv("PUBLIC_API_URL", ""),

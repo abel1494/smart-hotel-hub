@@ -10,13 +10,17 @@ import (
 	amqp "github.com/rabbitmq/amqp091-go"
 	"github.com/redis/go-redis/v9"
 
+	"github.com/abel1494/smart-hotel-hub/backend/internal/auth"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/config"
+	"github.com/abel1494/smart-hotel-hub/backend/internal/dbgen"
+	"github.com/abel1494/smart-hotel-hub/backend/internal/guest"
+	"github.com/abel1494/smart-hotel-hub/backend/internal/handler"
 )
 
 type Server struct {
-	cfg   *config.Config
-	db    *pgxpool.Pool
-	redis *redis.Client
+	cfg    *config.Config
+	db     *pgxpool.Pool
+	redis  *redis.Client
 	rabbit *amqp.Connection
 	engine *gin.Engine
 }
@@ -30,7 +34,24 @@ func New(cfg *config.Config, db *pgxpool.Pool, rdb *redis.Client, rabbit *amqp.C
 	engine := gin.New()
 	engine.Use(gin.Logger(), gin.Recovery(), corsMiddleware(cfg.CORSAllowedOrigins))
 
+	queries := dbgen.New(db)
+	authManager := auth.NewManager(cfg.JWTSecret, cfg.JWTTTL, cfg.GuestTokenTTL)
+	guestSessions := guest.NewService(rdb)
+
+	authHandler := handler.NewAuthHandler(queries, authManager)
+	guestHandler := handler.NewGuestHandler(queries, guestSessions, authManager, cfg.GuestTokenTTL)
+
 	engine.GET("/health", s.health)
+
+	api := engine.Group("/api")
+	{
+		api.POST("/auth/login", authHandler.Login)
+		api.GET("/auth/me", auth.RequireAuth(authManager), authHandler.Me)
+
+		api.POST("/guest/verify-pin", guestHandler.VerifyPIN)
+		api.GET("/guest/me", auth.RequireGuestAuth(authManager, guestSessions), guestHandler.Me)
+	}
+
 	s.engine = engine
 	return s
 }

@@ -72,9 +72,12 @@ services:
       RABBITMQ_URL: amqp://${RABBITMQ_USER:-hotel}:${RABBITMQ_PASSWORD:-hotel}@rabbitmq:5672/
       SMTP_HOST: mailpit
       SMTP_PORT: 1025
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       MAIL_FROM: ${MAIL_FROM:-Smart Hotel Hub <noreply@smarthotel.local>}
       JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
       JWT_TTL_HOURS: ${JWT_TTL_HOURS:-24}
+      GUEST_TOKEN_TTL_HOURS: ${GUEST_TOKEN_TTL_HOURS:-12}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
       PUBLIC_WEB_URL: ${PUBLIC_WEB_URL:-http://localhost:3000}
       PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:8080}

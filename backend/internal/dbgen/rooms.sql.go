@@ -12,14 +12,23 @@ import (
 )
 
 const getRoomByID = `-- name: GetRoomByID :one
-SELECT id, room_number, floor, room_type, status, created_at
+SELECT id::text AS id, room_number, floor, room_type, status, created_at
 FROM rooms
 WHERE id = $1
 `
 
-func (q *Queries) GetRoomByID(ctx context.Context, id pgtype.UUID) (Room, error) {
+type GetRoomByIDRow struct {
+	ID         string             `json:"id"`
+	RoomNumber string             `json:"room_number"`
+	Floor      int32              `json:"floor"`
+	RoomType   string             `json:"room_type"`
+	Status     string             `json:"status"`
+	CreatedAt  pgtype.Timestamptz `json:"created_at"`
+}
+
+func (q *Queries) GetRoomByID(ctx context.Context, id pgtype.UUID) (GetRoomByIDRow, error) {
 	row := q.db.QueryRow(ctx, getRoomByID, id)
-	var i Room
+	var i GetRoomByIDRow
 	err := row.Scan(
 		&i.ID,
 		&i.RoomNumber,
@@ -32,14 +41,23 @@ func (q *Queries) GetRoomByID(ctx context.Context, id pgtype.UUID) (Room, error)
 }
 
 const getRoomByNumber = `-- name: GetRoomByNumber :one
-SELECT id, room_number, floor, room_type, status, created_at
+SELECT id::text AS id, room_number, floor, room_type, status, created_at
 FROM rooms
 WHERE room_number = $1
 `
 
-func (q *Queries) GetRoomByNumber(ctx context.Context, roomNumber string) (Room, error) {
+type GetRoomByNumberRow struct {
+	ID         string             `json:"id"`
+	RoomNumber string             `json:"room_number"`
+	Floor      int32              `json:"floor"`
+	RoomType   string             `json:"room_type"`
+	Status     string             `json:"status"`
+	CreatedAt  pgtype.Timestamptz `json:"created_at"`
+}
+
+func (q *Queries) GetRoomByNumber(ctx context.Context, roomNumber string) (GetRoomByNumberRow, error) {
 	row := q.db.QueryRow(ctx, getRoomByNumber, roomNumber)
-	var i Room
+	var i GetRoomByNumberRow
 	err := row.Scan(
 		&i.ID,
 		&i.RoomNumber,
@@ -52,20 +70,29 @@ func (q *Queries) GetRoomByNumber(ctx context.Context, roomNumber string) (Room,
 }
 
 const listRooms = `-- name: ListRooms :many
-SELECT id, room_number, floor, room_type, status, created_at
+SELECT id::text AS id, room_number, floor, room_type, status, created_at
 FROM rooms
 ORDER BY room_number
 `
 
-func (q *Queries) ListRooms(ctx context.Context) ([]Room, error) {
+type ListRoomsRow struct {
+	ID         string             `json:"id"`
+	RoomNumber string             `json:"room_number"`
+	Floor      int32              `json:"floor"`
+	RoomType   string             `json:"room_type"`
+	Status     string             `json:"status"`
+	CreatedAt  pgtype.Timestamptz `json:"created_at"`
+}
+
+func (q *Queries) ListRooms(ctx context.Context) ([]ListRoomsRow, error) {
 	rows, err := q.db.Query(ctx, listRooms)
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	items := []Room{}
+	items := []ListRoomsRow{}
 	for rows.Next() {
-		var i Room
+		var i ListRoomsRow
 		if err := rows.Scan(
 			&i.ID,
 			&i.RoomNumber,

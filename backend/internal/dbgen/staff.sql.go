@@ -7,17 +7,29 @@ package dbgen
 
 import (
 	"context"
+
+	"github.com/jackc/pgx/v5/pgtype"
 )
 
 const getStaffByEmail = `-- name: GetStaffByEmail :one
-SELECT id, name, email, password_hash, role, is_active, created_at
+SELECT id::text AS id, name, email, password_hash, role, is_active, created_at
 FROM staff_users
 WHERE email = $1
 `
 
-func (q *Queries) GetStaffByEmail(ctx context.Context, email string) (StaffUser, error) {
+type GetStaffByEmailRow struct {
+	ID           string             `json:"id"`
+	Name         string             `json:"name"`
+	Email        string             `json:"email"`
+	PasswordHash string             `json:"password_hash"`
+	Role         string             `json:"role"`
+	IsActive     bool               `json:"is_active"`
+	CreatedAt    pgtype.Timestamptz `json:"created_at"`
+}
+
+func (q *Queries) GetStaffByEmail(ctx context.Context, email string) (GetStaffByEmailRow, error) {
 	row := q.db.QueryRow(ctx, getStaffByEmail, email)
-	var i StaffUser
+	var i GetStaffByEmailRow
 	err := row.Scan(
 		&i.ID,
 		&i.Name,
