@@ -12,18 +12,20 @@ import (
 )
 
 const getRoomByID = `-- name: GetRoomByID :one
-SELECT id::text AS id, room_number, floor, room_type, status, created_at
+SELECT id::text AS id, room_number, floor, room_type, status,
+       rate_per_night::float8 AS rate_per_night, created_at
 FROM rooms
 WHERE id = $1
 `
 
 type GetRoomByIDRow struct {
-	ID         string             `json:"id"`
-	RoomNumber string             `json:"room_number"`
-	Floor      int32              `json:"floor"`
-	RoomType   string             `json:"room_type"`
-	Status     string             `json:"status"`
-	CreatedAt  pgtype.Timestamptz `json:"created_at"`
+	ID           string             `json:"id"`
+	RoomNumber   string             `json:"room_number"`
+	Floor        int32              `json:"floor"`
+	RoomType     string             `json:"room_type"`
+	Status       string             `json:"status"`
+	RatePerNight float64            `json:"rate_per_night"`
+	CreatedAt    pgtype.Timestamptz `json:"created_at"`
 }
 
 func (q *Queries) GetRoomByID(ctx context.Context, id pgtype.UUID) (GetRoomByIDRow, error) {
@@ -35,24 +37,27 @@ func (q *Queries) GetRoomByID(ctx context.Context, id pgtype.UUID) (GetRoomByIDR
 		&i.Floor,
 		&i.RoomType,
 		&i.Status,
+		&i.RatePerNight,
 		&i.CreatedAt,
 	)
 	return i, err
 }
 
 const getRoomByNumber = `-- name: GetRoomByNumber :one
-SELECT id::text AS id, room_number, floor, room_type, status, created_at
+SELECT id::text AS id, room_number, floor, room_type, status,
+       rate_per_night::float8 AS rate_per_night, created_at
 FROM rooms
 WHERE room_number = $1
 `
 
 type GetRoomByNumberRow struct {
-	ID         string             `json:"id"`
-	RoomNumber string             `json:"room_number"`
-	Floor      int32              `json:"floor"`
-	RoomType   string             `json:"room_type"`
-	Status     string             `json:"status"`
-	CreatedAt  pgtype.Timestamptz `json:"created_at"`
+	ID           string             `json:"id"`
+	RoomNumber   string             `json:"room_number"`
+	Floor        int32              `json:"floor"`
+	RoomType     string             `json:"room_type"`
+	Status       string             `json:"status"`
+	RatePerNight float64            `json:"rate_per_night"`
+	CreatedAt    pgtype.Timestamptz `json:"created_at"`
 }
 
 func (q *Queries) GetRoomByNumber(ctx context.Context, roomNumber string) (GetRoomByNumberRow, error) {
@@ -64,24 +69,27 @@ func (q *Queries) GetRoomByNumber(ctx context.Context, roomNumber string) (GetRo
 		&i.Floor,
 		&i.RoomType,
 		&i.Status,
+		&i.RatePerNight,
 		&i.CreatedAt,
 	)
 	return i, err
 }
 
 const listRooms = `-- name: ListRooms :many
-SELECT id::text AS id, room_number, floor, room_type, status, created_at
+SELECT id::text AS id, room_number, floor, room_type, status,
+       rate_per_night::float8 AS rate_per_night, created_at
 FROM rooms
 ORDER BY room_number
 `
 
 type ListRoomsRow struct {
-	ID         string             `json:"id"`
-	RoomNumber string             `json:"room_number"`
-	Floor      int32              `json:"floor"`
-	RoomType   string             `json:"room_type"`
-	Status     string             `json:"status"`
-	CreatedAt  pgtype.Timestamptz `json:"created_at"`
+	ID           string             `json:"id"`
+	RoomNumber   string             `json:"room_number"`
+	Floor        int32              `json:"floor"`
+	RoomType     string             `json:"room_type"`
+	Status       string             `json:"status"`
+	RatePerNight float64            `json:"rate_per_night"`
+	CreatedAt    pgtype.Timestamptz `json:"created_at"`
 }
 
 func (q *Queries) ListRooms(ctx context.Context) ([]ListRoomsRow, error) {
@@ -99,6 +107,7 @@ func (q *Queries) ListRooms(ctx context.Context) ([]ListRoomsRow, error) {
 			&i.Floor,
 			&i.RoomType,
 			&i.Status,
+			&i.RatePerNight,
 			&i.CreatedAt,
 		); err != nil {
 			return nil, err
@@ -109,4 +118,42 @@ func (q *Queries) ListRooms(ctx context.Context) ([]ListRoomsRow, error) {
 		return nil, err
 	}
 	return items, nil
+}
+
+const updateRoomStatus = `-- name: UpdateRoomStatus :one
+UPDATE rooms
+SET status = $2
+WHERE id = $1
+RETURNING id::text AS id, room_number, floor, room_type, status,
+          rate_per_night::float8 AS rate_per_night, created_at
+`
+
+type UpdateRoomStatusParams struct {
+	ID     pgtype.UUID `json:"id"`
+	Status string      `json:"status"`
+}
+
+type UpdateRoomStatusRow struct {
+	ID           string             `json:"id"`
+	RoomNumber   string             `json:"room_number"`
+	Floor        int32              `json:"floor"`
+	RoomType     string             `json:"room_type"`
+	Status       string             `json:"status"`
+	RatePerNight float64            `json:"rate_per_night"`
+	CreatedAt    pgtype.Timestamptz `json:"created_at"`
+}
+
+func (q *Queries) UpdateRoomStatus(ctx context.Context, arg UpdateRoomStatusParams) (UpdateRoomStatusRow, error) {
+	row := q.db.QueryRow(ctx, updateRoomStatus, arg.ID, arg.Status)
+	var i UpdateRoomStatusRow
+	err := row.Scan(
+		&i.ID,
+		&i.RoomNumber,
+		&i.Floor,
+		&i.RoomType,
+		&i.Status,
+		&i.RatePerNight,
+		&i.CreatedAt,
+	)
+	return i, err
 }

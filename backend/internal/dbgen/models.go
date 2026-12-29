@@ -22,15 +22,19 @@ type Facility struct {
 }
 
 type FacilityBooking struct {
-	ID          pgtype.UUID        `json:"id"`
-	FacilityID  pgtype.UUID        `json:"facility_id"`
-	StayID      pgtype.UUID        `json:"stay_id"`
-	SlotStart   pgtype.Timestamptz `json:"slot_start"`
-	SlotEnd     pgtype.Timestamptz `json:"slot_end"`
-	QrPassToken string             `json:"qr_pass_token"`
-	Status      string             `json:"status"`
-	CheckedInAt pgtype.Timestamptz `json:"checked_in_at"`
-	CreatedAt   pgtype.Timestamptz `json:"created_at"`
+	ID            pgtype.UUID        `json:"id"`
+	FacilityID    pgtype.UUID        `json:"facility_id"`
+	StayID        pgtype.UUID        `json:"stay_id"`
+	SlotStart     pgtype.Timestamptz `json:"slot_start"`
+	SlotEnd       pgtype.Timestamptz `json:"slot_end"`
+	QrPassToken   string             `json:"qr_pass_token"`
+	Status        string             `json:"status"`
+	CheckedInAt   pgtype.Timestamptz `json:"checked_in_at"`
+	CreatedAt     pgtype.Timestamptz `json:"created_at"`
+	FeeAmount     pgtype.Numeric     `json:"fee_amount"`
+	PaymentStatus string             `json:"payment_status"`
+	PaymentMethod *string            `json:"payment_method"`
+	PaidAt        pgtype.Timestamptz `json:"paid_at"`
 }
 
 type MenuItem struct {
@@ -55,6 +59,9 @@ type Order struct {
 	IdempotencyKey *string            `json:"idempotency_key"`
 	CreatedAt      pgtype.Timestamptz `json:"created_at"`
 	UpdatedAt      pgtype.Timestamptz `json:"updated_at"`
+	PaymentStatus  string             `json:"payment_status"`
+	PaymentMethod  *string            `json:"payment_method"`
+	PaidAt         pgtype.Timestamptz `json:"paid_at"`
 }
 
 type OrderItem struct {
@@ -68,12 +75,13 @@ type OrderItem struct {
 }
 
 type Room struct {
-	ID         pgtype.UUID        `json:"id"`
-	RoomNumber string             `json:"room_number"`
-	Floor      int32              `json:"floor"`
-	RoomType   string             `json:"room_type"`
-	Status     string             `json:"status"`
-	CreatedAt  pgtype.Timestamptz `json:"created_at"`
+	ID           pgtype.UUID        `json:"id"`
+	RoomNumber   string             `json:"room_number"`
+	Floor        int32              `json:"floor"`
+	RoomType     string             `json:"room_type"`
+	Status       string             `json:"status"`
+	CreatedAt    pgtype.Timestamptz `json:"created_at"`
+	RatePerNight pgtype.Numeric     `json:"rate_per_night"`
 }
 
 type StaffUser struct {
@@ -98,4 +106,5 @@ type Stay struct {
 	ExpectedCheckoutAt pgtype.Timestamptz `json:"expected_checkout_at"`
 	CheckedOutAt       pgtype.Timestamptz `json:"checked_out_at"`
 	CreatedAt          pgtype.Timestamptz `json:"created_at"`
+	RoomPaid           bool               `json:"room_paid"`
 }

@@ -85,6 +85,39 @@ func RequireGuestAuth(m *Manager, sessions GuestSessionChecker) gin.HandlerFunc 
 	}
 }
 
+func RequireStaffOrGuest(m *Manager, sessions GuestSessionChecker) gin.HandlerFunc {
+	return func(c *gin.Context) {
+		token := extractBearer(c.GetHeader("Authorization"))
+		if token == "" {
+			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "missing bearer token"})
+			return
+		}
+		if staffClaims, err := m.ParseStaffToken(token); err == nil {
+			c.Set(staffClaimsKey, staffClaims)
+			c.Next()
+			return
+		}
+		guestClaims, err := m.ParseGuestToken(token)
+		if err != nil {
+			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "invalid or expired token"})
+			return
+		}
+		if sessions != nil {
+			active, err := sessions.IsActive(c.Request.Context(), guestClaims.RoomID, guestClaims.StayID)
+			if err != nil {
+				c.AbortWithStatusJSON(http.StatusInternalServerError, gin.H{"error": "failed to validate guest session"})
+				return
+			}
+			if !active {
+				c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{"error": "guest session is no longer active"})
+				return
+			}
+		}
+		c.Set(guestClaimsKey, guestClaims)
+		c.Next()
+	}
+}
+
 func GetStaffClaims(c *gin.Context) (*StaffClaims, bool) {
 	v, ok := c.Get(staffClaimsKey)
 	if !ok {
