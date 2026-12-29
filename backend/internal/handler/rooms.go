@@ -9,6 +9,7 @@ import (
 	"github.com/jackc/pgx/v5"
 
 	"github.com/abel1494/smart-hotel-hub/backend/internal/dbgen"
+	"github.com/abel1494/smart-hotel-hub/backend/internal/events"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/pgconv"
 )
 
@@ -22,10 +23,11 @@ var validRoomStatuses = map[string]struct{}{
 
 type RoomHandler struct {
 	queries *dbgen.Queries
+	events  *events.Publisher
 }
 
-func NewRoomHandler(queries *dbgen.Queries) *RoomHandler {
-	return &RoomHandler{queries: queries}
+func NewRoomHandler(queries *dbgen.Queries, publisher *events.Publisher) *RoomHandler {
+	return &RoomHandler{queries: queries, events: publisher}
 }
 
 func (h *RoomHandler) List(c *gin.Context) {
@@ -70,5 +72,11 @@ func (h *RoomHandler) UpdateStatus(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to update room status"})
 		return
 	}
+	publishEvent(c.Request.Context(), h.events, nil, events.Event{
+		Type:   events.TypeRoomStatusUpdated,
+		RoomID: room.ID,
+		Status: room.Status,
+		Data:   room,
+	})
 	c.JSON(http.StatusOK, gin.H{"room": room})
 }

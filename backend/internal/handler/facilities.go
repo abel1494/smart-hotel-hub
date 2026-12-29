@@ -14,16 +14,18 @@ import (
 
 	"github.com/abel1494/smart-hotel-hub/backend/internal/auth"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/dbgen"
+	"github.com/abel1494/smart-hotel-hub/backend/internal/events"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/pgconv"
 )
 
 type FacilityHandler struct {
 	queries *dbgen.Queries
 	redis   *redis.Client
+	events  *events.Publisher
 }
 
-func NewFacilityHandler(queries *dbgen.Queries, rdb *redis.Client) *FacilityHandler {
-	return &FacilityHandler{queries: queries, redis: rdb}
+func NewFacilityHandler(queries *dbgen.Queries, rdb *redis.Client, publisher *events.Publisher) *FacilityHandler {
+	return &FacilityHandler{queries: queries, redis: rdb, events: publisher}
 }
 
 func (h *FacilityHandler) List(c *gin.Context) {
@@ -263,6 +265,13 @@ func (h *FacilityHandler) CreateBooking(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to create booking"})
 		return
 	}
+	publishEvent(ctx, h.events, nil, events.Event{
+		Type:   events.TypeFacilityBookingUpdated,
+		StayID: booking.StayID,
+		RoomID: stay.RoomID,
+		Status: booking.Status,
+		Data:   booking,
+	})
 	c.JSON(http.StatusCreated, gin.H{"booking": booking, "facility_name": facility.Name})
 }
 
@@ -340,6 +349,12 @@ func (h *FacilityHandler) VerifyQR(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to mark QR pass as used"})
 		return
 	}
+	publishEvent(ctx, h.events, nil, events.Event{
+		Type:   events.TypeFacilityBookingUpdated,
+		StayID: used.StayID,
+		Status: used.Status,
+		Data:   used,
+	})
 	c.JSON(http.StatusOK, gin.H{
 		"status":        "VALID",
 		"checked_in_at": pgconv.TimestamptzPtr(used.CheckedInAt),

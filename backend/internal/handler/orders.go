@@ -13,6 +13,7 @@ import (
 
 	"github.com/abel1494/smart-hotel-hub/backend/internal/auth"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/dbgen"
+	"github.com/abel1494/smart-hotel-hub/backend/internal/events"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/pgconv"
 )
 
@@ -31,10 +32,11 @@ var allOrderStatuses = []string{"PENDING", "COOKING", "READY", "ON_THE_WAY", "DE
 type OrderHandler struct {
 	pool    *pgxpool.Pool
 	queries *dbgen.Queries
+	events  *events.Publisher
 }
 
-func NewOrderHandler(pool *pgxpool.Pool, queries *dbgen.Queries) *OrderHandler {
-	return &OrderHandler{pool: pool, queries: queries}
+func NewOrderHandler(pool *pgxpool.Pool, queries *dbgen.Queries, publisher *events.Publisher) *OrderHandler {
+	return &OrderHandler{pool: pool, queries: queries, events: publisher}
 }
 
 type orderItemInput struct {
@@ -272,6 +274,13 @@ func (h *OrderHandler) Create(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to commit order"})
 		return
 	}
+	publishEvent(ctx, h.events, nil, events.Event{
+		Type:   events.TypeOrderCreated,
+		StayID: detail.StayID,
+		RoomID: detail.RoomID,
+		Status: detail.Status,
+		Data:   detail,
+	})
 	c.JSON(http.StatusCreated, gin.H{"order": detail})
 }
 
@@ -405,6 +414,16 @@ func (h *OrderHandler) UpdateStatus(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to load order"})
 		return
 	}
+	publishEvent(ctx, h.events, nil, events.Event{
+		Type:   events.TypeOrderStatusUpdated,
+		StayID: detail.StayID,
+		RoomID: detail.RoomID,
+		Status: detail.Status,
+		Data: gin.H{
+			"order":           detail,
+			"previous_status": current.Status,
+		},
+	})
 	c.JSON(http.StatusOK, gin.H{"order": detail})
 }
 

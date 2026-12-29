@@ -14,6 +14,7 @@ import (
 	"github.com/abel1494/smart-hotel-hub/backend/internal/cache"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/config"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/database"
+	"github.com/abel1494/smart-hotel-hub/backend/internal/events"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/server"
 )
 
@@ -57,7 +58,15 @@ func run(logger *slog.Logger) error {
 	}
 	defer rabbit.Close()
 
-	srv := server.New(cfg, pool, rdb, rabbit)
+	publisher, err := events.NewPublisher(rabbit)
+	if err != nil {
+		return err
+	}
+	defer publisher.Close()
+
+	srv := server.New(cfg, pool, rdb, rabbit, publisher)
+	defer srv.Close()
+	srv.StartRealtime(ctx)
 	httpServer := &http.Server{
 		Addr:              ":" + cfg.HTTPPort,
 		Handler:           srv.Handler(),

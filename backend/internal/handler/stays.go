@@ -15,9 +15,11 @@ import (
 
 	"github.com/abel1494/smart-hotel-hub/backend/internal/auth"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/dbgen"
+	"github.com/abel1494/smart-hotel-hub/backend/internal/events"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/guest"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/mailer"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/pgconv"
+	"github.com/abel1494/smart-hotel-hub/backend/internal/realtime"
 )
 
 type StayHandler struct {
@@ -26,10 +28,12 @@ type StayHandler struct {
 	guest   *guest.Service
 	mailer  *mailer.Mailer
 	logger  *slog.Logger
+	events  *events.Publisher
+	hub     *realtime.Hub
 }
 
-func NewStayHandler(pool *pgxpool.Pool, queries *dbgen.Queries, guestSvc *guest.Service, m *mailer.Mailer, logger *slog.Logger) *StayHandler {
-	return &StayHandler{pool: pool, queries: queries, guest: guestSvc, mailer: m, logger: logger}
+func NewStayHandler(pool *pgxpool.Pool, queries *dbgen.Queries, guestSvc *guest.Service, m *mailer.Mailer, logger *slog.Logger, publisher *events.Publisher, hub *realtime.Hub) *StayHandler {
+	return &StayHandler{pool: pool, queries: queries, guest: guestSvc, mailer: m, logger: logger, events: publisher, hub: hub}
 }
 
 type checkInRequest struct {
@@ -162,6 +166,13 @@ func (h *StayHandler) CheckIn(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to commit check-in"})
 		return
 	}
+	publishEvent(ctx, h.events, h.logger, events.Event{
+		Type:   events.TypeRoomStatusUpdated,
+		StayID: stay.ID,
+		RoomID: roomAfter.ID,
+		Status: roomAfter.Status,
+		Data:   roomAfter,
+	})
 
 	emailSent := false
 	if h.mailer != nil {
@@ -312,6 +323,38 @@ func (h *StayHandler) CheckOut(c *gin.Context) {
 	if err := tx.Commit(ctx); err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to commit check-out"})
 		return
+	}
+	publishEvent(ctx, h.events, h.logger, events.Event{
+		Type:   events.TypeRoomStatusUpdated,
+		StayID: stay.ID,
+		RoomID: roomAfter.ID,
+		Status: roomAfter.Status,
+		Data:   roomAfter,
+	})
+	for _, cancelledOrder := range cancelled {
+		publishEvent(ctx, h.events, h.logger, events.Event{
+			Type:   events.TypeOrderStatusUpdated,
+			StayID: stay.ID,
+			RoomID: cancelledOrder.RoomID,
+			Status: cancelledOrder.Status,
+			Data: gin.H{
+				"order": gin.H{
+					"id":             cancelledOrder.ID,
+					"stay_id":        stay.ID,
+					"room_id":        cancelledOrder.RoomID,
+					"type":           cancelledOrder.Type,
+					"status":         cancelledOrder.Status,
+					"note":           cancelledOrder.Note,
+					"total_amount":   cancelledOrder.TotalAmount,
+					"payment_status": cancelledOrder.PaymentStatus,
+					"created_at":     pgconv.TimestamptzPtr(cancelledOrder.CreatedAt),
+				},
+				"reason": "stay checked out",
+			},
+		})
+	}
+	if h.hub != nil {
+		h.hub.DisconnectGuest(stay.ID)
 	}
 
 	sessionRevoked := true

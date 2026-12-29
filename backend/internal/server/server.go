@@ -14,9 +14,11 @@ import (
 	"github.com/abel1494/smart-hotel-hub/backend/internal/auth"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/config"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/dbgen"
+	"github.com/abel1494/smart-hotel-hub/backend/internal/events"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/guest"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/handler"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/mailer"
+	"github.com/abel1494/smart-hotel-hub/backend/internal/realtime"
 )
 
 type Server struct {
@@ -24,10 +26,11 @@ type Server struct {
 	db     *pgxpool.Pool
 	redis  *redis.Client
 	rabbit *amqp.Connection
+	hub    *realtime.Hub
 	engine *gin.Engine
 }
 
-func New(cfg *config.Config, db *pgxpool.Pool, rdb *redis.Client, rabbit *amqp.Connection) *Server {
+func New(cfg *config.Config, db *pgxpool.Pool, rdb *redis.Client, rabbit *amqp.Connection, publisher *events.Publisher) *Server {
 	if cfg.AppEnv == "production" {
 		gin.SetMode(gin.ReleaseMode)
 	}
@@ -48,17 +51,20 @@ func New(cfg *config.Config, db *pgxpool.Pool, rdb *redis.Client, rabbit *amqp.C
 		From:     cfg.MailFrom,
 	})
 	logger := slog.Default()
+	hub := realtime.NewHub(logger, authManager, guestSessions, cfg.CORSAllowedOrigins)
+	s.hub = hub
 
 	authHandler := handler.NewAuthHandler(queries, authManager)
 	guestHandler := handler.NewGuestHandler(queries, guestSessions, authManager, cfg.GuestTokenTTL)
-	roomHandler := handler.NewRoomHandler(queries)
-	stayHandler := handler.NewStayHandler(db, queries, guestSessions, mailerSvc, logger)
-	menuHandler := handler.NewMenuHandler(queries)
-	orderHandler := handler.NewOrderHandler(db, queries)
-	facilityHandler := handler.NewFacilityHandler(queries, rdb)
+	roomHandler := handler.NewRoomHandler(queries, publisher)
+	stayHandler := handler.NewStayHandler(db, queries, guestSessions, mailerSvc, logger, publisher, hub)
+	menuHandler := handler.NewMenuHandler(queries, publisher)
+	orderHandler := handler.NewOrderHandler(db, queries, publisher)
+	facilityHandler := handler.NewFacilityHandler(queries, rdb, publisher)
 	folioHandler := handler.NewFolioHandler(queries)
 
 	engine.GET("/health", s.health)
+	engine.GET("/ws", hub.ServeWS)
 
 	api := engine.Group("/api")
 	{
@@ -116,6 +122,18 @@ func New(cfg *config.Config, db *pgxpool.Pool, rdb *redis.Client, rabbit *amqp.C
 
 func (s *Server) Handler() http.Handler {
 	return s.engine
+}
+
+func (s *Server) StartRealtime(ctx context.Context) {
+	if s.hub != nil {
+		go s.hub.Run(ctx, s.rabbit)
+	}
+}
+
+func (s *Server) Close() {
+	if s.hub != nil {
+		s.hub.Close()
+	}
 }
 
 func (s *Server) health(c *gin.Context) {

@@ -10,15 +10,17 @@ import (
 
 	"github.com/abel1494/smart-hotel-hub/backend/internal/auth"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/dbgen"
+	"github.com/abel1494/smart-hotel-hub/backend/internal/events"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/pgconv"
 )
 
 type MenuHandler struct {
 	queries *dbgen.Queries
+	events  *events.Publisher
 }
 
-func NewMenuHandler(queries *dbgen.Queries) *MenuHandler {
-	return &MenuHandler{queries: queries}
+func NewMenuHandler(queries *dbgen.Queries, publisher *events.Publisher) *MenuHandler {
+	return &MenuHandler{queries: queries, events: publisher}
 }
 
 func (h *MenuHandler) List(c *gin.Context) {
@@ -170,5 +172,17 @@ func (h *MenuHandler) SetAvailability(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to update availability"})
 		return
 	}
+	publishEvent(c.Request.Context(), h.events, nil, events.Event{
+		Type:   events.TypeMenuAvailabilityUpdated,
+		Status: boolStatus(item.IsAvailable),
+		Data:   item,
+	})
 	c.JSON(http.StatusOK, gin.H{"item": item})
+}
+
+func boolStatus(available bool) string {
+	if available {
+		return "AVAILABLE"
+	}
+	return "UNAVAILABLE"
 }
