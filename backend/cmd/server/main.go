@@ -34,6 +34,11 @@ func run(logger *slog.Logger) error {
 		return err
 	}
 
+	if err := database.Migrate(cfg.DatabaseURL); err != nil {
+		return err
+	}
+	logger.Info("database migrations applied")
+
 	pool, err := database.NewPool(ctx, cfg.DatabaseURL)
 	if err != nil {
 		return err
