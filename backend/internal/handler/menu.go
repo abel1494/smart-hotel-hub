@@ -45,7 +45,7 @@ func (h *MenuHandler) List(c *gin.Context) {
 type menuItemRequest struct {
 	Name        string  `json:"name" binding:"required"`
 	Description string  `json:"description"`
-	Category    string  `json:"category" binding:"required,oneof=food beverage"`
+	Category    string  `json:"category" binding:"required,oneof=food beverage amenities"`
 	Price       float64 `json:"price" binding:"gte=0"`
 	IsAvailable *bool   `json:"is_available"`
 	ImageURL    string  `json:"image_url"`
