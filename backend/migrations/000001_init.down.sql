@@ -1,0 +1,8 @@
+DROP TABLE IF EXISTS staff_users;
+DROP TABLE IF EXISTS facility_bookings;
+DROP TABLE IF EXISTS order_items;
+DROP TABLE IF EXISTS orders;
+DROP TABLE IF EXISTS facilities;
+DROP TABLE IF EXISTS menu_items;
+DROP TABLE IF EXISTS stays;
+DROP TABLE IF EXISTS rooms;
