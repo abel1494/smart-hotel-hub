@@ -111,8 +111,8 @@ func New(cfg *config.Config, db *pgxpool.Pool, rdb *redis.Client, rabbit *amqp.C
 		api.POST("/orders", auth.RequireGuestAuth(authManager, guestSessions), orderHandler.Create)
 		api.GET("/orders", auth.RequireAuth(authManager),
 			auth.RequireRoles("admin", "front_office", "kitchen", "runner"), orderHandler.List)
-		api.PATCH("/orders/:id/status", auth.RequireAuth(authManager),
-			auth.RequireRoles("admin", "front_office", "kitchen", "runner"), orderHandler.UpdateStatus)
+		api.PATCH("/orders/:id/status", auth.RequireStaffOrGuest(authManager, guestSessions),
+			orderHandler.UpdateStatus)
 
 		api.GET("/facilities", auth.RequireStaffOrGuest(authManager, guestSessions), facilityHandler.List)
 		api.POST("/facilities", auth.RequireAuth(authManager),

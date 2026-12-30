@@ -35,6 +35,14 @@ RETURNING id::text AS id, stay_id::text AS stay_id, room_id::text AS room_id, ty
           note, total_amount::float8 AS total_amount, payment_status, payment_method, paid_at,
           created_at, updated_at;
 
+-- name: CancelOrderIfPending :one
+UPDATE orders
+SET status = 'CANCELLED', updated_at = now()
+WHERE id = $1 AND status IN ('PENDING', 'PLACED')
+RETURNING id::text AS id, stay_id::text AS stay_id, room_id::text AS room_id, type, status,
+          note, total_amount::float8 AS total_amount, payment_status, payment_method, paid_at,
+          created_at, updated_at;
+
 -- name: ListOrdersByStatuses :many
 SELECT o.id::text AS id, o.stay_id::text AS stay_id, o.room_id::text AS room_id, o.type, o.status,
        o.note, o.total_amount::float8 AS total_amount, o.payment_status, o.payment_method, o.paid_at,

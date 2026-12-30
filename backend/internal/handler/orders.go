@@ -388,8 +388,9 @@ func (h *OrderHandler) List(c *gin.Context) {
 }
 
 func (h *OrderHandler) UpdateStatus(c *gin.Context) {
-	claims, ok := auth.GetStaffClaims(c)
-	if !ok {
+	staffClaims, isStaff := auth.GetStaffClaims(c)
+	guestClaims, isGuest := auth.GetGuestClaims(c)
+	if !isStaff && !isGuest {
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "authentication required"})
 		return
 	}
@@ -422,24 +423,59 @@ func (h *OrderHandler) UpdateStatus(c *gin.Context) {
 		return
 	}
 
-	statusCode, errMsg, allowed := evaluateOrderTransition(claims.Role, current.Status, nextStatus)
-	if !allowed {
-		c.JSON(statusCode, gin.H{
-			"error": errMsg,
-			"from":  current.Status,
-			"to":    nextStatus,
-			"role":  claims.Role,
-		})
-		return
+	if isGuest {
+		if current.StayID != guestClaims.StayID {
+			c.JSON(http.StatusForbidden, gin.H{"error": "order does not belong to this guest"})
+			return
+		}
+		if nextStatus != "CANCELLED" {
+			c.JSON(http.StatusForbidden, gin.H{"error": "guests may only cancel orders"})
+			return
+		}
+		if current.Status != "PENDING" && current.Status != "PLACED" {
+			c.JSON(http.StatusConflict, gin.H{
+				"error": "order cannot be cancelled once cooking has started",
+				"from":  current.Status,
+				"to":    nextStatus,
+			})
+			return
+		}
+		if _, err := h.queries.CancelOrderIfPending(ctx, orderUUID); err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
+				from := current.Status
+				if latest, loadErr := h.queries.GetOrderByID(ctx, orderUUID); loadErr == nil {
+					from = latest.Status
+				}
+				c.JSON(http.StatusConflict, gin.H{
+					"error": "order cannot be cancelled once cooking has started",
+					"from":  from,
+					"to":    nextStatus,
+				})
+				return
+			}
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to update order status"})
+			return
+		}
+	} else {
+		statusCode, errMsg, allowed := evaluateOrderTransition(staffClaims.Role, current.Status, nextStatus)
+		if !allowed {
+			c.JSON(statusCode, gin.H{
+				"error": errMsg,
+				"from":  current.Status,
+				"to":    nextStatus,
+				"role":  staffClaims.Role,
+			})
+			return
+		}
+		if _, err := h.queries.UpdateOrderStatus(ctx, dbgen.UpdateOrderStatusParams{
+			ID:     orderUUID,
+			Status: nextStatus,
+		}); err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to update order status"})
+			return
+		}
 	}
 
-	if _, err := h.queries.UpdateOrderStatus(ctx, dbgen.UpdateOrderStatusParams{
-		ID:     orderUUID,
-		Status: nextStatus,
-	}); err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to update order status"})
-		return
-	}
 	detail, err := loadOrderDetail(ctx, h.queries, current.ID)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to load order"})

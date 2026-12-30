@@ -11,6 +11,50 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const cancelOrderIfPending = `-- name: CancelOrderIfPending :one
+UPDATE orders
+SET status = 'CANCELLED', updated_at = now()
+WHERE id = $1 AND status IN ('PENDING', 'PLACED')
+RETURNING id::text AS id, stay_id::text AS stay_id, room_id::text AS room_id, type, status,
+          note, total_amount::float8 AS total_amount, payment_status, payment_method, paid_at,
+          created_at, updated_at
+`
+
+type CancelOrderIfPendingRow struct {
+	ID            string             `json:"id"`
+	StayID        string             `json:"stay_id"`
+	RoomID        string             `json:"room_id"`
+	Type          string             `json:"type"`
+	Status        string             `json:"status"`
+	Note          string             `json:"note"`
+	TotalAmount   float64            `json:"total_amount"`
+	PaymentStatus string             `json:"payment_status"`
+	PaymentMethod *string            `json:"payment_method"`
+	PaidAt        pgtype.Timestamptz `json:"paid_at"`
+	CreatedAt     pgtype.Timestamptz `json:"created_at"`
+	UpdatedAt     pgtype.Timestamptz `json:"updated_at"`
+}
+
+func (q *Queries) CancelOrderIfPending(ctx context.Context, id pgtype.UUID) (CancelOrderIfPendingRow, error) {
+	row := q.db.QueryRow(ctx, cancelOrderIfPending, id)
+	var i CancelOrderIfPendingRow
+	err := row.Scan(
+		&i.ID,
+		&i.StayID,
+		&i.RoomID,
+		&i.Type,
+		&i.Status,
+		&i.Note,
+		&i.TotalAmount,
+		&i.PaymentStatus,
+		&i.PaymentMethod,
+		&i.PaidAt,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+	)
+	return i, err
+}
+
 const createOrder = `-- name: CreateOrder :one
 INSERT INTO orders (stay_id, room_id, type, status, note, total_amount)
 VALUES ($1, $2, 'food', 'PENDING', $3, $4)
