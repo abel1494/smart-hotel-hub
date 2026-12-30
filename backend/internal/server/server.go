@@ -74,6 +74,8 @@ func New(cfg *config.Config, db *pgxpool.Pool, rdb *redis.Client, rabbit *amqp.C
 
 		api.POST("/guest/verify-pin", guestHandler.VerifyPIN)
 		api.GET("/guest/me", auth.RequireGuestAuth(authManager, guestSessions), guestHandler.Me)
+		api.GET("/guest/orders", auth.RequireGuestAuth(authManager, guestSessions), orderHandler.GuestList)
+		api.GET("/guest/bookings", auth.RequireGuestAuth(authManager, guestSessions), facilityHandler.GuestListBookings)
 		api.GET("/guest/folio", auth.RequireGuestAuth(authManager, guestSessions), folioHandler.GuestFolio)
 
 		api.GET("/rooms", auth.RequireAuth(authManager), roomHandler.List)

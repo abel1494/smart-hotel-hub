@@ -321,7 +321,10 @@ func allow(role, guestStayID string, event events.Event) bool {
 		if event.Type == events.TypeMenuAvailabilityUpdated {
 			return true
 		}
-		return event.Type == events.TypeOrderStatusUpdated && guestStayID != "" && event.StayID == guestStayID
+		if guestStayID == "" || event.StayID != guestStayID {
+			return false
+		}
+		return event.Type == events.TypeOrderStatusUpdated || event.Type == events.TypeOrderCreated
 	default:
 		return false
 	}

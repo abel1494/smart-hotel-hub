@@ -12,6 +12,7 @@ import (
 	"github.com/abel1494/smart-hotel-hub/backend/internal/auth"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/dbgen"
 	"github.com/abel1494/smart-hotel-hub/backend/internal/guest"
+	"github.com/abel1494/smart-hotel-hub/backend/internal/pgconv"
 )
 
 type GuestHandler struct {
@@ -86,10 +87,30 @@ func (h *GuestHandler) Me(c *gin.Context) {
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "guest authentication required"})
 		return
 	}
+	stayUUID, err := pgconv.UUID(claims.StayID)
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid guest session"})
+		return
+	}
+	stay, err := h.queries.GetStayByID(c.Request.Context(), stayUUID)
+	if err != nil {
+		if errors.Is(err, pgx.ErrNoRows) {
+			c.JSON(http.StatusNotFound, gin.H{"error": "stay not found"})
+			return
+		}
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to load guest stay"})
+		return
+	}
 	body := gin.H{
-		"stay_id":     claims.StayID,
-		"room_id":     claims.RoomID,
-		"room_number": claims.RoomNumber,
+		"stay_id":              claims.StayID,
+		"room_id":              claims.RoomID,
+		"room_number":          stay.RoomNumber,
+		"guest_name":           stay.GuestName,
+		"guest_email":          stay.GuestEmail,
+		"status":               stay.Status,
+		"checked_in_at":        pgconv.TimestamptzPtr(stay.CheckedInAt),
+		"expected_checkout_at": pgconv.TimestamptzPtr(stay.ExpectedCheckoutAt),
+		"room_paid":            stay.RoomPaid,
 	}
 	if claims.ExpiresAt != nil {
 		body["expires_at"] = claims.ExpiresAt.Time.UTC().Format(time.RFC3339)

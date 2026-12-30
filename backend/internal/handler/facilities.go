@@ -55,6 +55,61 @@ func (h *FacilityHandler) ListBookings(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"bookings": bookings})
 }
 
+type guestBookingResponse struct {
+	ID            string     `json:"id"`
+	FacilityID    string     `json:"facility_id"`
+	FacilityName  string     `json:"facility_name"`
+	StayID        string     `json:"stay_id"`
+	SlotStart     *time.Time `json:"slot_start"`
+	SlotEnd       *time.Time `json:"slot_end"`
+	QrPassToken   string     `json:"qr_pass_token"`
+	Status        string     `json:"status"`
+	CheckedInAt   *time.Time `json:"checked_in_at"`
+	FeeAmount     float64    `json:"fee_amount"`
+	PaymentStatus string     `json:"payment_status"`
+	PaymentMethod *string    `json:"payment_method"`
+	PaidAt        *time.Time `json:"paid_at"`
+	CreatedAt     *time.Time `json:"created_at"`
+}
+
+func (h *FacilityHandler) GuestListBookings(c *gin.Context) {
+	claims, ok := auth.GetGuestClaims(c)
+	if !ok {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "guest authentication required"})
+		return
+	}
+	stayUUID, err := pgconv.UUID(claims.StayID)
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid guest session"})
+		return
+	}
+	rows, err := h.queries.ListFacilityBookingsByStayID(c.Request.Context(), stayUUID)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to list facility bookings"})
+		return
+	}
+	bookings := make([]guestBookingResponse, 0, len(rows))
+	for _, row := range rows {
+		bookings = append(bookings, guestBookingResponse{
+			ID:            row.ID,
+			FacilityID:    row.FacilityID,
+			FacilityName:  row.FacilityName,
+			StayID:        row.StayID,
+			SlotStart:     pgconv.TimestamptzPtr(row.SlotStart),
+			SlotEnd:       pgconv.TimestamptzPtr(row.SlotEnd),
+			QrPassToken:   row.QrPassToken,
+			Status:        row.Status,
+			CheckedInAt:   pgconv.TimestamptzPtr(row.CheckedInAt),
+			FeeAmount:     row.FeeAmount,
+			PaymentStatus: row.PaymentStatus,
+			PaymentMethod: row.PaymentMethod,
+			PaidAt:        pgconv.TimestamptzPtr(row.PaidAt),
+			CreatedAt:     pgconv.TimestamptzPtr(row.CreatedAt),
+		})
+	}
+	c.JSON(http.StatusOK, gin.H{"bookings": bookings})
+}
+
 type createFacilityRequest struct {
 	Name                string  `json:"name" binding:"required"`
 	Description         string  `json:"description"`

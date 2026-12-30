@@ -284,6 +284,37 @@ func (h *OrderHandler) Create(c *gin.Context) {
 	c.JSON(http.StatusCreated, gin.H{"order": detail})
 }
 
+func (h *OrderHandler) GuestList(c *gin.Context) {
+	claims, ok := auth.GetGuestClaims(c)
+	if !ok {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "guest authentication required"})
+		return
+	}
+	stayUUID, err := pgconv.UUID(claims.StayID)
+	if err != nil {
+		c.JSON(http.StatusUnauthorized, gin.H{"error": "invalid guest session"})
+		return
+	}
+	rows, err := h.queries.ListOrdersByStayID(c.Request.Context(), stayUUID)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to list orders"})
+		return
+	}
+	orders := make([]*orderDetail, 0, len(rows))
+	for _, row := range rows {
+		if row.Status == "CANCELLED" {
+			continue
+		}
+		detail, err := loadOrderDetail(c.Request.Context(), h.queries, row.ID)
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to load order details"})
+			return
+		}
+		orders = append(orders, detail)
+	}
+	c.JSON(http.StatusOK, gin.H{"orders": orders})
+}
+
 func (h *OrderHandler) List(c *gin.Context) {
 	claims, ok := auth.GetStaffClaims(c)
 	if !ok {
