@@ -4,14 +4,25 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/components/auth-provider";
 import type { RealtimeEvent } from "@/lib/types";
 
-export function useRealtime(onEvent: (event: RealtimeEvent) => void, enabled = true) {
-  const { token } = useAuth();
+export function useRealtime(
+  onEvent: (event: RealtimeEvent) => void,
+  enabled = true,
+  tokenOverride?: string | null,
+  onDisconnect?: () => void,
+) {
+  const { token: staffToken } = useAuth();
+  const token = tokenOverride === undefined ? staffToken : tokenOverride;
   const handlerRef = useRef(onEvent);
+  const disconnectRef = useRef(onDisconnect);
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
     handlerRef.current = onEvent;
   }, [onEvent]);
+
+  useEffect(() => {
+    disconnectRef.current = onDisconnect;
+  }, [onDisconnect]);
 
   useEffect(() => {
     if (!enabled || !token) {
@@ -51,6 +62,7 @@ export function useRealtime(onEvent: (event: RealtimeEvent) => void, enabled = t
       socket.onclose = () => {
         setConnected(false);
         if (stopped) return;
+        disconnectRef.current?.();
         const delay = Math.min(30000, 1000 * 2 ** attempt) + Math.random() * 300;
         attempt += 1;
         retryTimer = setTimeout(connect, delay);

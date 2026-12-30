@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/components/auth-provider";
@@ -18,8 +18,31 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Caelum Urban Stay — Operations",
-  description: "Front office and kitchen operations for Caelum Urban Stay.",
+  title: {
+    default: "Caelum Urban Stay",
+    template: "%s · Caelum Urban Stay",
+  },
+  description: "Guest self-service and hospitality operations for Caelum Urban Stay.",
+  applicationName: "Caelum Urban Stay",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Caelum Urban Stay",
+  },
+  icons: {
+    icon: [
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0D1E3B",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

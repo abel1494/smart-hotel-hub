@@ -48,7 +48,8 @@ export interface RequestOptions {
 }
 
 export async function apiRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  const token = options.token === undefined ? readSession()?.token : options.token;
+  const usingStaffSession = options.token === undefined;
+  const token = usingStaffSession ? readSession()?.token : options.token;
   const headers: Record<string, string> = { Accept: "application/json" };
   if (options.body !== undefined) headers["Content-Type"] = "application/json";
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -76,7 +77,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
   }
 
   if (!response.ok) {
-    if (response.status === 401 && token) clearSessionStorage();
+    if (response.status === 401 && token && usingStaffSession) clearSessionStorage();
     const message =
       (typeof data.error === "string" && data.error) ||
       (typeof data.message === "string" && data.message) ||

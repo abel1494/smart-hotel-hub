@@ -1,0 +1,25 @@
+{
+  "name": "Caelum Urban Stay",
+  "short_name": "Caelum",
+  "description": "Caelum Urban Stay guest self-service and operations hub",
+  "start_url": "/guest",
+  "scope": "/guest",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F0E8",
+  "theme_color": "#0D1E3B",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
