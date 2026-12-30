@@ -8,7 +8,7 @@ import { ApiError, apiRequest } from "@/lib/api";
 import type { Order } from "@/lib/guest-types";
 import { formatCurrency, formatDateTime } from "@/lib/format";
 import { useRealtime } from "@/hooks/use-realtime";
-import { Badge, ErrorBanner, LoadingBlock, secondaryButtonClass } from "@/components/ui";
+import { Badge, ErrorBanner, LoadingBlock, Modal, Toast, secondaryButtonClass } from "@/components/ui";
 
 const TRACKER_STEPS = [
   { status: "PENDING", label: "Placed" },
@@ -18,10 +18,14 @@ const TRACKER_STEPS = [
   { status: "DELIVERED", label: "Delivered" },
 ];
 
+const CANCELABLE_STATUSES = new Set(["PENDING", "PLACED"]);
+const CANCELLATION_LOCKED_STATUSES = new Set(["COOKING", "READY", "ON_THE_WAY"]);
+
 function OrderTracker({ status }: { status: string }) {
-  const currentIndex = Math.max(0, TRACKER_STEPS.findIndex((step) => step.status === status));
+  const normalizedStatus = status === "PLACED" ? "PENDING" : status;
+  const currentIndex = Math.max(0, TRACKER_STEPS.findIndex((step) => step.status === normalizedStatus));
   return (
-    <ol className="grid grid-cols-5 gap-1" aria-label={`Order status: ${status}`}>
+    <ol className="grid grid-cols-5 gap-1" aria-label={`Order status: ${normalizedStatus}`}>
       {TRACKER_STEPS.map((step, index) => {
         const done = index <= currentIndex;
         const current = index === currentIndex;
@@ -52,6 +56,10 @@ export default function GuestHomePage() {
   const [fetching, setFetching] = useState(true);
   const [error, setError] = useState("");
   const [now, setNow] = useState(() => Date.now());
+  const [cancelTarget, setCancelTarget] = useState<Order | null>(null);
+  const [cancelling, setCancelling] = useState(false);
+  const [cancelError, setCancelError] = useState("");
+  const [toast, setToast] = useState<{ message: string; tone: "success" | "error" } | null>(null);
 
   const handleUnauthorized = useCallback(() => {
     logout();
@@ -75,11 +83,54 @@ export default function GuestHomePage() {
     }
   }, [session, handleUnauthorized]);
 
+  async function cancelOrder() {
+    if (!cancelTarget || !session) return;
+    setCancelling(true);
+    setCancelError("");
+    try {
+      await apiRequest(`/api/orders/${cancelTarget.id}/status`, {
+        method: "PATCH",
+        body: { status: "CANCELLED" },
+        token: session.token,
+      });
+      setCancelTarget(null);
+      setToast({ message: "Order cancelled.", tone: "success" });
+      await loadOrders();
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+      if (err instanceof ApiError && err.status === 409) {
+        setCancelError("Pesanan sudah masuk proses masak dan tidak dapat dibatalkan.");
+        await loadOrders();
+        return;
+      }
+      if (err instanceof ApiError && err.status === 403) {
+        setCancelError("Pesanan ini tidak dapat dibatalkan.");
+        await loadOrders();
+        return;
+      }
+      setCancelError(err instanceof Error ? err.message : "Gagal membatalkan pesanan.");
+      await loadOrders();
+    } finally {
+      setCancelling(false);
+    }
+  }
+
   useEffect(() => {
     if (!loading && !session) {
       router.replace("/guest/login");
     }
   }, [loading, session, router]);
+
+  useEffect(() => {
+    if (!cancelTarget) return;
+    const fresh = orders.find((order) => order.id === cancelTarget.id);
+    if (!fresh || !CANCELABLE_STATUSES.has(fresh.status)) {
+      setCancelTarget(null);
+    }
+  }, [orders, cancelTarget]);
 
   useEffect(() => {
     if (session) void loadOrders();
@@ -175,6 +226,7 @@ export default function GuestHomePage() {
 
       <div className="flex flex-col gap-3">
         <h2 className="font-display text-lg font-bold text-oxford-blue">Active Orders</h2>
+        {cancelError && !cancelTarget ? <ErrorBanner message={cancelError} /> : null}
         {fetching ? (
           <LoadingBlock label="Loading orders…" />
         ) : visibleOrders.length === 0 ? (
@@ -182,39 +234,112 @@ export default function GuestHomePage() {
             No active room service orders.
           </div>
         ) : (
-          visibleOrders.map((order) => (
-            <article
-              key={order.id}
-              className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4 shadow-sm flex flex-col gap-4"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-bold text-oxford-blue">Order #{order.id.slice(0, 8)}</span>
-                <Badge tone={order.status === "DELIVERED" ? "success" : "sand"}>{order.status.replace(/_/g, " ")}</Badge>
-              </div>
+          visibleOrders.map((order) => {
+            const canCancel = CANCELABLE_STATUSES.has(order.status);
+            const cancelLocked = CANCELLATION_LOCKED_STATUSES.has(order.status);
+            return (
+              <article
+                key={order.id}
+                className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4 shadow-sm flex flex-col gap-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-bold text-oxford-blue">Order #{order.id.slice(0, 8)}</span>
+                  <Badge tone={order.status === "DELIVERED" ? "success" : "sand"}>
+                    {order.status.replace(/_/g, " ")}
+                  </Badge>
+                </div>
 
-              <OrderTracker status={order.status} />
+                <OrderTracker status={order.status} />
 
-              <ul className="text-xs text-on-surface divide-y divide-outline-variant/60">
-                {order.items.map((item) => (
-                  <li key={item.id} className="py-1.5 flex justify-between gap-3">
-                    <span>
-                      {item.quantity}× {item.name}
-                    </span>
-                    <span>{formatCurrency(item.subtotal)}</span>
-                  </li>
-                ))}
-              </ul>
+                <ul className="text-xs text-on-surface divide-y divide-outline-variant/60">
+                  {order.items.map((item) => (
+                    <li key={item.id} className="py-1.5 flex justify-between gap-3">
+                      <span>
+                        {item.quantity}× {item.name}
+                      </span>
+                      <span>{formatCurrency(item.subtotal)}</span>
+                    </li>
+                  ))}
+                </ul>
 
-              {order.note ? <p className="text-[11px] text-on-surface-variant">Note: {order.note}</p> : null}
+                {order.note ? <p className="text-[11px] text-on-surface-variant">Note: {order.note}</p> : null}
 
-              <div className="flex items-center justify-between border-t border-outline-variant/60 pt-2 text-xs">
-                <span className="text-on-surface-variant">Total</span>
-                <span className="font-bold text-oxford-blue">{formatCurrency(order.total_amount)}</span>
-              </div>
-            </article>
-          ))
+                <div className="flex items-center justify-between border-t border-outline-variant/60 pt-2 text-xs">
+                  <span className="text-on-surface-variant">Total</span>
+                  <span className="font-bold text-oxford-blue">{formatCurrency(order.total_amount)}</span>
+                </div>
+
+                {canCancel ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCancelError("");
+                      setCancelTarget(order);
+                    }}
+                    className="inline-flex w-full items-center justify-center rounded-sm border border-error/40 bg-error-container/40 px-3 py-2 text-xs font-bold text-error transition-colors hover:bg-error-container"
+                  >
+                    Cancel Order
+                  </button>
+                ) : cancelLocked ? (
+                  <div className="flex flex-col gap-1.5">
+                    <button
+                      type="button"
+                      disabled
+                      className="inline-flex w-full cursor-not-allowed items-center justify-center rounded-sm border border-outline-variant bg-surface-container-low px-3 py-2 text-xs font-bold text-on-surface-variant/50 opacity-60"
+                    >
+                      Cancel Order
+                    </button>
+                    <p className="text-center text-[11px] text-on-surface-variant">
+                      Cannot be cancelled once cooking has started.
+                    </p>
+                  </div>
+                ) : null}
+              </article>
+            );
+          })
         )}
       </div>
+
+      <Modal
+        open={!!cancelTarget}
+        title="Batalkan pesanan ini?"
+        eyebrow={cancelTarget ? `Order #${cancelTarget.id.slice(0, 8)}` : undefined}
+        onClose={() => {
+          if (cancelling) return;
+          setCancelTarget(null);
+          setCancelError("");
+        }}
+        footer={
+          <>
+            <button
+              type="button"
+              className={secondaryButtonClass}
+              onClick={() => {
+                setCancelTarget(null);
+                setCancelError("");
+              }}
+              disabled={cancelling}
+            >
+              Kembali
+            </button>
+            <button
+              type="button"
+              className="inline-flex items-center justify-center rounded-sm bg-error px-4 py-2.5 text-sm font-bold text-on-error transition-colors hover:bg-error/90 disabled:cursor-not-allowed disabled:opacity-50"
+              onClick={() => void cancelOrder()}
+              disabled={cancelling}
+            >
+              {cancelling ? "Membatalkan…" : "Ya, Batalkan"}
+            </button>
+          </>
+        }
+      >
+        <div className="flex flex-col gap-3">
+          <p className="text-sm text-on-surface">Pesanan ini akan dibatalkan dan tidak diproses oleh dapur.</p>
+          {cancelError ? <ErrorBanner message={cancelError} /> : null}
+        </div>
+      </Modal>
+
+      {toast ? <Toast message={toast.message} tone={toast.tone} onClose={() => setToast(null)} /> : null}
     </div>
   );
 }
