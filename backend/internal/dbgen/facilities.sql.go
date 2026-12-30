@@ -158,9 +158,11 @@ const getFacilityBookingByToken = `-- name: GetFacilityBookingByToken :one
 SELECT b.id::text AS id, b.facility_id::text AS facility_id, b.stay_id::text AS stay_id,
        b.slot_start, b.slot_end, b.qr_pass_token, b.status, b.checked_in_at,
        b.fee_amount::float8 AS fee_amount, b.payment_status, b.payment_method, b.paid_at,
-       b.created_at, f.name AS facility_name
+       b.created_at, f.name AS facility_name, s.guest_name, r.room_number
 FROM facility_bookings b
 JOIN facilities f ON f.id = b.facility_id
+JOIN stays s ON s.id = b.stay_id
+JOIN rooms r ON r.id = s.room_id
 WHERE b.qr_pass_token = $1
 `
 
@@ -179,6 +181,8 @@ type GetFacilityBookingByTokenRow struct {
 	PaidAt        pgtype.Timestamptz `json:"paid_at"`
 	CreatedAt     pgtype.Timestamptz `json:"created_at"`
 	FacilityName  string             `json:"facility_name"`
+	GuestName     string             `json:"guest_name"`
+	RoomNumber    string             `json:"room_number"`
 }
 
 func (q *Queries) GetFacilityBookingByToken(ctx context.Context, qrPassToken string) (GetFacilityBookingByTokenRow, error) {
@@ -199,6 +203,8 @@ func (q *Queries) GetFacilityBookingByToken(ctx context.Context, qrPassToken str
 		&i.PaidAt,
 		&i.CreatedAt,
 		&i.FacilityName,
+		&i.GuestName,
+		&i.RoomNumber,
 	)
 	return i, err
 }

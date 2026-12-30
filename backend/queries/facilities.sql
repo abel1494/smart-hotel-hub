@@ -47,9 +47,11 @@ RETURNING id::text AS id, facility_id::text AS facility_id, stay_id::text AS sta
 SELECT b.id::text AS id, b.facility_id::text AS facility_id, b.stay_id::text AS stay_id,
        b.slot_start, b.slot_end, b.qr_pass_token, b.status, b.checked_in_at,
        b.fee_amount::float8 AS fee_amount, b.payment_status, b.payment_method, b.paid_at,
-       b.created_at, f.name AS facility_name
+       b.created_at, f.name AS facility_name, s.guest_name, r.room_number
 FROM facility_bookings b
 JOIN facilities f ON f.id = b.facility_id
+JOIN stays s ON s.id = b.stay_id
+JOIN rooms r ON r.id = s.room_id
 WHERE b.qr_pass_token = $1;
 
 -- name: MarkFacilityBookingUsed :one

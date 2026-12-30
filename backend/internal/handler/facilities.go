@@ -413,6 +413,8 @@ func (h *FacilityHandler) VerifyQR(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to mark QR pass as used"})
 		return
 	}
+	booking.Status = used.Status
+	booking.CheckedInAt = used.CheckedInAt
 	publishEvent(ctx, h.events, nil, events.Event{
 		Type:   events.TypeFacilityBookingUpdated,
 		StayID: used.StayID,
@@ -422,7 +424,7 @@ func (h *FacilityHandler) VerifyQR(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"status":        "VALID",
 		"checked_in_at": pgconv.TimestamptzPtr(used.CheckedInAt),
-		"booking":       used,
+		"booking":       booking,
 	})
 }
 
