@@ -1,9 +1,11 @@
+import { ConciergeBell, type LucideIcon } from "lucide-react";
 import type { StaffRole } from "@/lib/types";
 
 export interface NavItem {
   href: string;
   label: string;
   icon: string;
+  lucideIcon?: LucideIcon;
   roles: StaffRole[];
 }
 
@@ -11,7 +13,13 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "Overview", icon: "dashboard", roles: ["admin", "front_office"] },
   { href: "/rooms", label: "Rooms & Stays", icon: "king_bed", roles: ["admin", "front_office"] },
   { href: "/orders", label: "Orders", icon: "restaurant_menu", roles: ["admin", "kitchen"] },
-  { href: "/menu", label: "Menu", icon: "restaurant", roles: ["admin", "front_office", "kitchen"] },
+  {
+    href: "/menu",
+    label: "Catalog",
+    icon: "restaurant",
+    lucideIcon: ConciergeBell,
+    roles: ["admin", "front_office", "kitchen"],
+  },
   { href: "/facilities", label: "Facilities", icon: "spa", roles: ["admin", "front_office"] },
   { href: "/folio", label: "Folio", icon: "receipt_long", roles: ["admin", "front_office"] },
 ];

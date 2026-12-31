@@ -14,11 +14,13 @@ const CATEGORY_OPTIONS = [
 export function MenuItemModal({
   open,
   item,
+  defaultCategory = "food",
   onClose,
   onSaved,
 }: {
   open: boolean;
   item: MenuItem | null;
+  defaultCategory?: string;
   onClose: () => void;
   onSaved: (message: string) => void;
 }) {
@@ -36,14 +38,14 @@ export function MenuItemModal({
     if (!open) return;
     setName(item?.name ?? "");
     setDescription(item?.description ?? "");
-    setCategory(item?.category ?? "food");
+    setCategory(item?.category ?? defaultCategory);
     setPrice(String(item?.price ?? 0));
     setAvailable(item?.is_available ?? true);
     setImageUrl(item?.image_url ?? "");
     setError("");
     setSubmitting(false);
     setUploading(false);
-  }, [open, item]);
+  }, [open, item, defaultCategory]);
 
   async function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
@@ -117,7 +119,7 @@ export function MenuItemModal({
     <Modal
       open={open}
       onClose={onClose}
-      eyebrow="Menu Management"
+      eyebrow="Catalog Management"
       title={item ? "Edit Menu Item" : "Add Menu Item"}
       wide
       footer={

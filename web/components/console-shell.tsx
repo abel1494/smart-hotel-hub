@@ -62,6 +62,7 @@ export function ConsoleShell({ children }: { children: React.ReactNode }) {
         <ul className="flex flex-col gap-1">
           {navItems.map((item) => {
             const active = pathname === item.href;
+            const Icon = item.lucideIcon;
             return (
               <li key={item.href}>
                 <Link
@@ -72,7 +73,11 @@ export function ConsoleShell({ children }: { children: React.ReactNode }) {
                       : "border-l-2 border-transparent text-floral-white/75 hover:bg-white/5 hover:text-floral-white"
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
+                  {Icon ? (
+                    <Icon className="h-5 w-5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+                  ) : (
+                    <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
+                  )}
                   {item.label}
                 </Link>
               </li>
@@ -137,6 +142,7 @@ export function ConsoleShell({ children }: { children: React.ReactNode }) {
         <nav className="flex gap-1 overflow-x-auto px-2 pb-2" aria-label="Operations navigation">
           {navItems.map((item) => {
             const active = pathname === item.href;
+            const Icon = item.lucideIcon;
             return (
               <Link
                 key={item.href}
@@ -145,7 +151,11 @@ export function ConsoleShell({ children }: { children: React.ReactNode }) {
                   active ? "bg-space-cadet text-white" : "text-floral-white/75"
                 }`}
               >
-                <span className="material-symbols-outlined text-[18px]">{item.icon}</span>
+                {Icon ? (
+                  <Icon className="h-[18px] w-[18px] shrink-0" strokeWidth={1.8} aria-hidden="true" />
+                ) : (
+                  <span className="material-symbols-outlined text-[18px]">{item.icon}</span>
+                )}
                 {item.label}
               </Link>
             );

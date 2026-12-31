@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { Pencil } from "lucide-react";
 import { apiRequest } from "@/lib/api";
 import { useAuth } from "@/components/auth-provider";
 import type { MenuItem } from "@/lib/types";
@@ -38,6 +39,8 @@ export default function MenuPage() {
 
   const canEdit = user?.role === "admin";
   const canToggle = user?.role === "admin" || user?.role === "kitchen";
+  const addLabel = activeTab === "amenities" ? "Add Amenity" : "Add Menu";
+  const defaultCategory = activeTab === "all" ? "food" : activeTab;
 
   const loadMenu = useCallback(async () => {
     try {
@@ -98,7 +101,7 @@ export default function MenuPage() {
   return (
     <div className="flex flex-col gap-7">
       <PageHeader
-        title="Menu Management"
+        title="Catalog Management"
         subtitle={
           canEdit
             ? "Curate room service dishes, drinks, and amenities for guest ordering."
@@ -128,7 +131,7 @@ export default function MenuPage() {
                 }}
               >
                 <span className="material-symbols-outlined text-[18px]">add</span>
-                Add Menu Item
+                {addLabel}
               </button>
             ) : null}
           </>
@@ -169,7 +172,11 @@ export default function MenuPage() {
         <EmptyState
           icon="restaurant_menu"
           title={`No ${TABS.find((tab) => tab.value === activeTab)?.label.toLowerCase() ?? ""} items`}
-          hint={canEdit ? "Use Add Menu Item to publish a new offering." : "The kitchen has not published items in this category yet."}
+          hint={
+            canEdit
+              ? `Use ${addLabel} to publish a new offering.`
+              : "The kitchen has not published items in this category yet."
+          }
         />
       ) : (
         <div className="overflow-x-auto rounded-sm border border-outline-variant bg-surface-container-lowest">
@@ -230,14 +237,15 @@ export default function MenuPage() {
                     <td className="px-4 py-3 text-right">
                       <button
                         type="button"
+                        title="Edit item"
+                        aria-label="Edit item"
                         onClick={() => {
                           setEditingItem(item);
                           setModalOpen(true);
                         }}
-                        className="inline-flex items-center gap-1 rounded-sm border border-outline px-3 py-1.5 text-xs font-bold text-on-surface transition-colors hover:bg-surface-container"
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-sm border border-outline bg-surface-container-lowest text-on-surface transition-colors hover:bg-surface-container"
                       >
-                        <span className="material-symbols-outlined text-[15px]">edit</span>
-                        Edit
+                        <Pencil className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </td>
                   ) : null}
@@ -252,6 +260,7 @@ export default function MenuPage() {
         <MenuItemModal
           open={modalOpen}
           item={editingItem}
+          defaultCategory={defaultCategory}
           onClose={() => setModalOpen(false)}
           onSaved={(message) => {
             setToast({ message, tone: "success" });
