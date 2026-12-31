@@ -304,6 +304,9 @@ func allow(role, guestStayID string, event events.Event) bool {
 			return false
 		}
 	case "runner":
+		if event.Type == events.TypeOrderCreated {
+			return event.Status == "ON_THE_WAY"
+		}
 		if event.Type != events.TypeOrderStatusUpdated {
 			return false
 		}

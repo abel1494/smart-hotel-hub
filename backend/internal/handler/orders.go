@@ -184,6 +184,8 @@ func (h *OrderHandler) Create(c *gin.Context) {
 
 	lines := make([]lineItem, 0, len(req.Items))
 	total := 0.0
+	hasAmenities := false
+	hasKitchenItems := false
 	for _, item := range req.Items {
 		if strings.TrimSpace(item.MenuItemID) == "" {
 			c.JSON(http.StatusBadRequest, gin.H{"error": "menu_item_id is required for every item"})
@@ -217,6 +219,12 @@ func (h *OrderHandler) Create(c *gin.Context) {
 		}
 		subtotal := menu.Price * float64(item.Quantity)
 		total += subtotal
+		isAmenity := menu.Category == "amenities"
+		if isAmenity {
+			hasAmenities = true
+		} else {
+			hasKitchenItems = true
+		}
 		lines = append(lines, lineItem{
 			menuUUID:  menu.ID,
 			name:      menu.Name,
@@ -224,6 +232,17 @@ func (h *OrderHandler) Create(c *gin.Context) {
 			unitPrice: menu.Price,
 			subtotal:  subtotal,
 		})
+	}
+	if hasAmenities && hasKitchenItems {
+		c.JSON(http.StatusUnprocessableEntity, gin.H{
+			"error":   "mixed order categories",
+			"message": "Amenities must be ordered separately from food and beverages.",
+		})
+		return
+	}
+	orderType, orderStatus := "food", "PENDING"
+	if hasAmenities {
+		orderType, orderStatus = "housekeeping", "ON_THE_WAY"
 	}
 
 	roomUUID, err := pgconv.UUID(stay.RoomID)
@@ -234,6 +253,8 @@ func (h *OrderHandler) Create(c *gin.Context) {
 	order, err := qtx.CreateOrder(ctx, dbgen.CreateOrderParams{
 		StayID:      stayUUID,
 		RoomID:      roomUUID,
+		Type:        orderType,
+		Status:      orderStatus,
 		Note:        strings.TrimSpace(req.Note),
 		TotalAmount: pgconv.Numeric(total),
 	})

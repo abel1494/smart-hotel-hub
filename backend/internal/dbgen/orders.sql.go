@@ -57,7 +57,7 @@ func (q *Queries) CancelOrderIfPending(ctx context.Context, id pgtype.UUID) (Can
 
 const createOrder = `-- name: CreateOrder :one
 INSERT INTO orders (stay_id, room_id, type, status, note, total_amount)
-VALUES ($1, $2, 'food', 'PENDING', $3, $4)
+VALUES ($1, $2, $3, $4, $5, $6)
 RETURNING id::text AS id, stay_id::text AS stay_id, room_id::text AS room_id, type, status,
           note, total_amount::float8 AS total_amount, payment_status, payment_method, paid_at,
           created_at, updated_at
@@ -66,6 +66,8 @@ RETURNING id::text AS id, stay_id::text AS stay_id, room_id::text AS room_id, ty
 type CreateOrderParams struct {
 	StayID      pgtype.UUID    `json:"stay_id"`
 	RoomID      pgtype.UUID    `json:"room_id"`
+	Type        string         `json:"type"`
+	Status      string         `json:"status"`
 	Note        string         `json:"note"`
 	TotalAmount pgtype.Numeric `json:"total_amount"`
 }
@@ -89,6 +91,8 @@ func (q *Queries) CreateOrder(ctx context.Context, arg CreateOrderParams) (Creat
 	row := q.db.QueryRow(ctx, createOrder,
 		arg.StayID,
 		arg.RoomID,
+		arg.Type,
+		arg.Status,
 		arg.Note,
 		arg.TotalAmount,
 	)

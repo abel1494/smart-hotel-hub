@@ -36,6 +36,7 @@ func TestAllow(t *testing.T) {
 		{"runner cancelled", "runner", "", events.Event{Type: events.TypeOrderStatusUpdated, Status: "CANCELLED"}, true},
 		{"runner cooking blocked", "runner", "", cookingEvent, false},
 		{"runner created blocked", "runner", "", events.Event{Type: events.TypeOrderCreated, Status: "PENDING"}, false},
+		{"runner amenities created", "runner", "", events.Event{Type: events.TypeOrderCreated, Status: "ON_THE_WAY"}, true},
 		{"housekeeping room", "housekeeping", "", roomEvent, true},
 		{"housekeeping order blocked", "housekeeping", "", orderEvent, false},
 		{"facility guard booking", "facility_guard", "", bookingEvent, true},
