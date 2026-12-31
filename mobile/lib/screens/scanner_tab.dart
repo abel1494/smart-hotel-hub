@@ -278,8 +278,8 @@ class _ScannerTabState extends State<ScannerTab>
                       child: Center(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 24,
-                            vertical: 16,
+                            horizontal: 16,
+                            vertical: 12,
                           ),
                           child: _buildViewfinder(cameraState),
                         ),
@@ -312,126 +312,137 @@ class _ScannerTabState extends State<ScannerTab>
     final isScanning = !_processing && _result == null && _apiError == null;
     final cameraError = _currentCameraError(cameraState);
 
-    return SizedBox(
-      width: 240,
-      height: 240,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          Positioned.fill(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: ColoredBox(
-                color: AppColors.secondary,
-                child: MobileScanner(
-                  controller: _controller,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error) =>
-                      _CameraErrorView(message: _describeCameraError(error)),
-                ),
-              ),
-            ),
-          ),
-          if (_processing)
-            Positioned.fill(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: ColoredBox(
-                  color: AppColors.primary.withValues(alpha: 0.78),
-                  child: const Center(
-                    child: SizedBox(
-                      width: 36,
-                      height: 36,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 3,
-                        valueColor: AlwaysStoppedAnimation<Color>(
-                          AppColors.accent,
-                        ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final shortestSide = constraints.maxWidth < constraints.maxHeight
+            ? constraints.maxWidth
+            : constraints.maxHeight;
+        final side = shortestSide > 460 ? 460.0 : shortestSide;
+        return SizedBox(
+          width: side,
+          height: side,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Positioned.fill(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: ColoredBox(
+                    color: AppColors.secondary,
+                    child: MobileScanner(
+                      controller: _controller,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error) => _CameraErrorView(
+                        message: _describeCameraError(error),
                       ),
                     ),
                   ),
                 ),
               ),
-            )
-          else if (_result != null || _apiError != null)
-            Positioned.fill(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: ColoredBox(
-                  color: AppColors.primary.withValues(alpha: 0.84),
-                  child: Center(
-                    child: Icon(
-                      (_result?.isValid ?? false)
-                          ? Icons.verified
-                          : Icons.gpp_bad_outlined,
-                      size: 64,
-                      color: (_result?.isValid ?? false)
-                          ? AppColors.accent
-                          : AppColors.errorContainer,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          if (isScanning && cameraError == null)
-            Positioned.fill(
-              child: IgnorePointer(
-                child: AnimatedBuilder(
-                  animation: _scanLineController,
-                  builder: (context, _) {
-                    final y = -0.72 + (_scanLineController.value * 1.44);
-                    return Align(
-                      alignment: Alignment(0, y),
-                      child: Container(
-                        height: 2,
-                        margin: const EdgeInsets.symmetric(horizontal: 20),
-                        decoration: BoxDecoration(
-                          color: AppColors.accent,
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.accent.withValues(alpha: 0.65),
-                              blurRadius: 8,
-                              spreadRadius: 1,
+              if (_processing)
+                Positioned.fill(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: ColoredBox(
+                      color: AppColors.primary.withValues(alpha: 0.78),
+                      child: const Center(
+                        child: SizedBox(
+                          width: 36,
+                          height: 36,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 3,
+                            valueColor: AlwaysStoppedAnimation<Color>(
+                              AppColors.accent,
                             ),
-                          ],
+                          ),
                         ),
                       ),
-                    );
-                  },
-                ),
-              ),
-            ),
-          Positioned.fill(
-            child: IgnorePointer(
-              child: CustomPaint(painter: const _CornerBracketsPainter()),
-            ),
-          ),
-          if (isScanning && cameraError == null)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: 10,
-              child: Center(
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 4,
+                    ),
                   ),
-                  decoration: BoxDecoration(
-                    color: AppColors.primary.withValues(alpha: 0.72),
-                    borderRadius: BorderRadius.circular(999),
-                  ),
-                  child: Text(
-                    'Align QR pass inside frame',
-                    style: AppTextStyles.labelSm.copyWith(
-                      color: AppColors.onPrimary,
+                )
+              else if (_result != null || _apiError != null)
+                Positioned.fill(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: ColoredBox(
+                      color: AppColors.primary.withValues(alpha: 0.84),
+                      child: Center(
+                        child: Icon(
+                          (_result?.isValid ?? false)
+                              ? Icons.verified
+                              : Icons.gpp_bad_outlined,
+                          size: 64,
+                          color: (_result?.isValid ?? false)
+                              ? AppColors.accent
+                              : AppColors.errorContainer,
+                        ),
+                      ),
                     ),
                   ),
                 ),
+              if (isScanning && cameraError == null)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: AnimatedBuilder(
+                      animation: _scanLineController,
+                      builder: (context, _) {
+                        final y = -0.72 + (_scanLineController.value * 1.44);
+                        return Align(
+                          alignment: Alignment(0, y),
+                          child: Container(
+                            height: 2,
+                            margin: const EdgeInsets.symmetric(horizontal: 20),
+                            decoration: BoxDecoration(
+                              color: AppColors.accent,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: AppColors.accent.withValues(
+                                    alpha: 0.65,
+                                  ),
+                                  blurRadius: 8,
+                                  spreadRadius: 1,
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: CustomPaint(painter: const _CornerBracketsPainter()),
+                ),
               ),
-            ),
-        ],
-      ),
+              if (isScanning && cameraError == null)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 10,
+                  child: Center(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.72),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Text(
+                        'Align QR pass inside frame',
+                        style: AppTextStyles.labelSm.copyWith(
+                          color: AppColors.onPrimary,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
