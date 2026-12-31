@@ -61,7 +61,7 @@ export function MenuItemModal({
         try {
           rawToken = (JSON.parse(token) as { token: string }).token;
         } catch {
-          // ignore
+          // Ignore malformed cached session data.
         }
       }
       const apiBase = (process.env.NEXT_PUBLIC_API_URL ?? "").replace(/\/$/, "");

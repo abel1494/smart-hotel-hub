@@ -25,7 +25,7 @@ INSERT INTO facilities (id, name, description, capacity, price_per_slot, open_ti
     ('33333333-3333-4333-8333-333333333303', 'Gym', 'Akses area fitness dengan peralatan kardio dan beban', 3, 0, '06:00', '22:00', 60)
 ON CONFLICT (id) DO NOTHING;
 
--- Demo password untuk semua akun staf: password123
+-- Demo staff accounts share the password: password123
 INSERT INTO staff_users (id, name, email, password_hash, role) VALUES
     ('44444444-4444-4444-8444-444444444401', 'Admin Front Office', 'admin@hotel.test', '$2a$10$3tw4RX7TQG8tMKFfd9JWV.C0Li1gmDUsGbd75R8t.ZM9LBeDbtRdG', 'admin'),
     ('44444444-4444-4444-8444-444444444402', 'Chef Dapur', 'kitchen@hotel.test', '$2a$10$3tw4RX7TQG8tMKFfd9JWV.C0Li1gmDUsGbd75R8t.ZM9LBeDbtRdG', 'kitchen'),
