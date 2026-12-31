@@ -12,6 +12,8 @@ The platform replaces fragmented WhatsApp requests, paper tickets, and manual fo
 
 ### Admin & KDS Web Dashboard (`web/`)
 
+https://github.com/user-attachments/assets/6b138908-d913-4b93-a4a3-19a2205277c3
+
 - **Room & Stay Management**: Room inventory, room status updates, guest check-in, check-out, and active stay tracking.
 - **Catalog Management**: Create, edit, toggle availability, and organize items across **Food**, **Drinks**, and **Amenities** categories.
 - **Kitchen Display System (KDS)**: Real-time order queue with `Pending → Cooking → Ready` workflow, ticket timers, and room/guest details.
